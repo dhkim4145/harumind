@@ -1,8 +1,7 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
+<!doctype html>
+<html lang="ko"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>하루마음 harumind | 하루 끝 감정 마감</title>
 <meta name="description" content="하루마음은 오늘 가장 가까웠던 감정을 조용히 인정하고, 잠시 머문 뒤 하루를 마감하는 감정 정리 웹앱입니다. 감정을 분석하거나 기록하지 않고 오늘을 여기까지 닫습니다." />
 <meta name="keywords" content="하루마음, harumind, 하루마인드, 감정정리, 감정마감, 하루마감, 마음정리, 하루끝" />
@@ -22,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#0c0c10" />
+<meta name="theme-color" content="#101c20" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="하루마음" />
@@ -40,7 +39,8 @@
   "operatingSystem": "Any"
 }
 </script>
-<!-- HARUMIND_BUILD: sound-cta-tune-20260625-3 -->
+
+<!-- HARUMIND_RELEASE: r06-production-20261219 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JX8PENN22H"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -48,137 +48,19 @@
   gtag('js', new Date());
   gtag('config', 'G-JX8PENN22H');
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
-<script src="quotes.js"></script>
-<script src="flow-copy.js"></script>
-<link rel="stylesheet" href="styles.css?v=20261106-sudoku">
-<style>
-  /* critical: FOUC 방지 — 나머지는 styles.css */
-  html,body{background:#0c0c10;margin:0}
-  .screen{display:none}
-  .screen.active{display:flex}
-  .hold-btn-wrap{display:none}
-</style>
+<link rel="stylesheet" href="experience-r06/style.css">
 </head>
-<body>
-<canvas id="aurora" aria-hidden="true"></canvas>
-<div id="ambient" aria-hidden="true"></div>
-<div id="season-haze" aria-hidden="true"></div>
-<div id="screen-react" aria-hidden="true"></div>
-<div class="screen-wash" id="screen-wash" aria-hidden="true"></div>
-<canvas id="complete-fx" aria-hidden="true"></canvas>
-<div class="room-scene" id="room-scene" aria-hidden="true">
-  <img class="room-image" id="room-image" alt="" decoding="async" aria-hidden="true">
-  <div class="room-air"></div>
-  <div class="room-grain"></div>
-  <div class="room-variant room-variant-empty">
-    <div class="room-lamp-glow"></div>
-    <div class="room-tv"><span class="room-tv-screen"></span></div>
-    <div class="room-sofa"><span></span></div>
-    <div class="room-table"></div>
-    <div class="room-floor-shadow"></div>
-  </div>
-  <div class="room-variant room-variant-lonely">
-    <div class="room-rain-window"></div>
-    <div class="room-lamp-glow room-dining-glow"></div>
-    <div class="room-dining-chair"><span></span></div>
-    <div class="room-dining-table"></div>
-    <div class="room-dining-shadow"></div>
-  </div>
-  <div class="room-variant room-variant-tired">
-    <div class="room-lamp-glow room-tired-glow"></div>
-    <div class="room-floor-lamp"><span></span></div>
-    <div class="room-bed-edge"><span></span></div>
-    <div class="room-light-pool"></div>
-    <div class="room-tired-shadow"></div>
-  </div>
-</div>
-
-
-
-
-
-
-<div class="echo-emoji" id="echo-emoji"></div>
-
-<div class="app">
-  <h1 class="sr-only">하루마음 — 하루 끝의 감정을 조용히 마감하는 웹앱</h1>
-
-  <!-- SCREEN 1: 감정 선택 -->
-  <div class="screen active" id="s-emotion" role="region" aria-label="감정 선택" tabindex="-1">
-    <div class="header">
-      <div class="wordmark">하루마음</div>
-      <div class="h-title">오늘 하루,<br>어떤 감정이 가장 가까웠나요</div>
-      <div class="h-subtitle">오늘을 조용히 닫습니다</div>
-    </div>
-    <div class="emotion-grid" id="emotion-grid"></div>
-    <button class="btn btn-primary" id="confirm-btn" onclick="startTransition()" disabled>
-      이 감정으로 오늘을 마감합니다
-    </button>
-    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" onclick="toggleSound()">
-      작은 소리 켜기
-    </button>
-    <div class="privacy-notice">
-      <p>하루마음은 감정 기록을 저장하지 않습니다.<br>사운드 설정은 기기에 저장될 수 있으며,<br>서비스 안정성과 사용성 개선을 위해 Google Analytics 이용 통계를 확인합니다.</p>
-      <a href="about.html">하루마음 소개</a> · <a href="privacy.html">개인정보처리방침</a>
-    </div>
-    <nav class="related-menu" aria-label="하루마음의 다른 공간">
-      <a class="sudoku-link" href="https://sudoku.harumind.kr/" target="_blank" rel="noopener" aria-label="스도쿠 — 하루의 작은 집중 (새 탭에서 열림)">스도쿠 — 하루의 작은 집중</a>
-    </nav>
-  </div>
-
-  <!-- SCREEN 2: TRANSITION -->
-  <div class="screen" id="s-transition" role="region" aria-label="하루를 닫는 전환" tabindex="-1">
-    <button class="flow-exit-btn" onclick="exitFlow()" aria-label="감정 선택으로 돌아가기">×</button>
-    <button class="sound-icon-toggle" type="button" aria-label="작은 소리 켜기" aria-pressed="false" onclick="toggleSound()"><span class="sound-icon-label">소리</span></button>
-    <div class="transition-text" id="transition-line1"></div>
-    <div class="transition-text transition-line2" id="transition-line2"></div>
-    <div class="sr-only" id="transition-announcer" aria-live="polite" aria-atomic="true"></div>
-    <div class="transition-breath" id="transition-breath" aria-hidden="true">
-      <span class="transition-breath-line"></span>
-    </div>
-  </div>
-
-  <!-- SCREEN 3: ROOM — 감정별 CSS 장면 -->
-  <div class="screen" id="s-room" role="region" aria-labelledby="room-name" aria-describedby="room-copy" tabindex="-1">
-    <button class="flow-exit-btn" onclick="exitFlow()" aria-label="감정 선택으로 돌아가기">×</button>
-    <div class="room-copy-wrap">
-      <div class="room-name" id="room-name">꺼진 TV의 방</div>
-      <div class="room-copy" id="room-copy">소리가 멈춘 자리에, 잠시 머뭅니다.</div>
-    </div>
-  </div>
-
-  <!-- SCREEN 4: FLOW -->
-  <div class="screen" id="s-flow" role="region" aria-label="오늘에 머무르기" tabindex="-1">
-    <button class="flow-exit-btn" onclick="exitFlow()" aria-label="감정 선택으로 돌아가기">×</button>
-    <button class="sound-icon-toggle" type="button" aria-label="작은 소리 켜기" aria-pressed="false" onclick="toggleSound()"><span class="sound-icon-label">소리</span></button>
-    <div class="flow-stage" id="flow-stage" aria-hidden="true"></div>
-    <div class="flow-text" id="flow-text" aria-live="polite"></div>
-
-  </div>
-
-<div class="hold-btn-wrap" id="hold-wrap">
-  <button class="hold-btn" id="hold-btn" aria-label="길게 눌러 머무르기" aria-keyshortcuts="Enter Space" aria-disabled="true">
-    <span class="hold-orb" aria-hidden="true"><span class="hold-progress-ring"></span></span>
-    <span class="hold-btn-label">손을 가볍게 둡니다</span>
-  </button>
-</div>
-
-  <!-- SCREEN 5: COMPLETE -->
-  <div class="screen" id="s-complete" role="region" aria-label="오늘 마감 완료" tabindex="-1">
-    <span class="complete-moon" id="complete-moon" aria-hidden="true"></span>
-    <div class="complete-emotion" id="complete-emotion"></div>
-    <div class="complete-sub">충분합니다</div>
-    <div class="complete-extras" id="complete-extras">
-      <div class="complete-quote-wrap">
-        <div class="complete-quote" id="complete-quote"></div>
-      </div>
-    </div>
-    <button class="complete-restart" id="complete-restart" aria-label="처음 화면으로 돌아가기" aria-hidden="true" onclick="restart()" disabled>처음으로</button>
-  </div>
-
-</div>
-
-<script src="app.js"></script>
-</body>
-</html>
+<body data-screen="entry" data-phase="open"><main class="experience">
+<div class="scene-wrap" id="scene-wrap" aria-hidden="true"><div class="fallback-room"><div class="fallback-window"></div><div class="fallback-light"></div><div class="fallback-chair"></div></div><canvas id="room-canvas"></canvas></div><div class="veil" aria-hidden="true"></div>
+<header><a class="brand" href="./" aria-label="하루마음 처음으로">하루마음</a><div class="header-right"><button class="text-button view-control" id="view" aria-pressed="false" hidden>공간만 보기</button><button class="sound-control" id="sound" aria-pressed="false" aria-label="작은 소리 켜기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4z"/><path id="sound-mark" d="m16 9 5 6m0-6-5 6"/></svg><span id="sound-label">소리 꺼짐</span></button></div></header>
+<section class="screen" id="entry" aria-labelledby="entry-title"><div class="entry-copy"><p class="eyebrow">하루의 끝에서, 잠시</p><h1 id="entry-title" tabindex="-1">오늘 하루,<br>어떤 감정이 가장 가까웠나요</h1><div class="emotion-grid" id="emotion-list" aria-label="감정 선택"></div><p class="entry-note">지금 가까운 감정을 골라 들어오세요.</p></div><div class="scene-caption" aria-hidden="true"><span class="short-rule"></span><p>서로 다른 마음, 여섯 개의 방<small>각자의 속도로 머무는 시간.</small></p></div></section>
+<section class="screen" id="stay" aria-labelledby="room-title" hidden inert>
+<div class="stay-copy"><button class="text-button back" id="back">감정 선택으로</button><p class="eyebrow" id="room-title" tabindex="-1">피곤함 · 불을 낮추는 방</p><div class="reading" id="reading"><p class="quote" id="quote"></p><h2 id="closing-note" class="closing-note" tabindex="-1" hidden></h2></div></div>
+<div class="room-dock"><div class="light-control" id="light-controls"><div class="slider-title"><label id="control-title" for="light">불빛을 낮추며</label><output id="light-label" for="light">은은하게</output></div><div class="range-row"><span aria-hidden="true">◔</span><input id="light" type="range" min="18" max="85" value="62" aria-valuetext="은은하게"><span aria-hidden="true">☼</span></div><button class="text-button lower-light" id="lamp">조금 더 낮추기</button></div><div class="close-control"><button class="primary" id="close-day">오늘 닫기</button><button class="text-button restart" id="restart" hidden>처음으로</button></div></div>
+</section>
+<footer><div class="entry-links">
+<p class="privacy-notice">감정 선택과 완료 기록은 저장하지 않습니다.<br>서비스 개선을 위해 Google Analytics 이용 통계를 확인합니다.</p>
+<nav class="policy-links" aria-label="서비스 안내"><a href="about.html">하루마음 소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+<nav class="related-links" aria-label="하루마음의 다른 공간"><span>하루마음의 다른 공간</span><a href="https://sudoku.harumind.kr/" target="_blank" rel="noopener" aria-label="스도쿠 (새 탭에서 열림)">스도쿠</a><a href="https://timer.harumind.kr/" target="_blank" rel="noopener" aria-label="타이머 (새 탭에서 열림)">타이머</a></nav>
+</div><button class="text-button motion" id="motion" aria-pressed="false">움직임 줄이기</button></footer><div class="toast" id="toast" role="status" aria-live="polite"></div><span class="sr-only" id="dwell-status" role="status"></span>
+</main><script src="experience-r06/quotes.js"></script><script src="experience-r06/rooms.js"></script><script src="experience-r06/app.js"></script><script type="module" src="experience-r06/scene.js"></script></body></html>
