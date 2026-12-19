@@ -40,3 +40,23 @@ body[data-screen='stay'] footer{justify-content:flex-end}
 @media(min-width:701px) and (max-width:1000px){body[data-screen='entry'] .entry-copy{width:75%}}
 @media(max-width:700px){body[data-screen='entry'] .entry-copy{margin:0 7%;width:auto;max-width:none;padding-top:135px}body[data-screen='entry'] footer{margin:30px 7% 0;display:block}body[data-screen='entry'] footer .motion{margin-top:8px}.policy-links,.related-links{gap:0 16px}.related-links>span{width:100%;margin-top:6px}.privacy-notice{font-size:12px;line-height:1.8}}
 @media(max-width:360px){body[data-screen='entry'] .entry-copy{padding-top:115px}}
+
+/* Mobile entry polish: keep desktop and in-room presentation unchanged. */
+@media(max-width:700px){
+ body[data-screen='entry'] .entry-copy{padding-top:105px}
+ body[data-screen='entry'] .entry-copy .eyebrow{margin-bottom:14px}
+ body[data-screen='entry'] .emotion-grid{gap:8px;margin-top:20px}
+ body[data-screen='entry'] .emotion-card{min-height:116px;padding:12px}
+ body[data-screen='entry'] .emotion-icon{margin-bottom:6px}
+ body[data-screen='entry'] .emotion-card small .keep-ending{white-space:nowrap}
+ body[data-screen='entry'] .entry-note{margin-top:14px}
+ body[data-screen='entry'] footer{margin-top:18px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ body[data-screen='entry'] .privacy-notice{margin-bottom:4px}
+ body[data-screen='entry'] .policy-links,body[data-screen='entry'] .related-links{gap:0 14px}
+ body[data-screen='entry'] .related-links>span{margin-top:2px}
+ body[data-screen='entry'] footer .motion{margin-top:0}
+}
+@media(max-width:360px){
+ body[data-screen='entry'] .entry-copy{padding-top:100px}
+ body[data-screen='entry'] .emotion-card{min-height:122px}
+}
