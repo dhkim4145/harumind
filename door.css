@@ -1,0 +1,81 @@
+/* The whole illustration is the entrance. Keep it separate from the emotion choices. */
+.home-door{
+ display:flex;position:relative;isolation:isolate;overflow:hidden;
+ flex-direction:column;justify-content:center;align-items:flex-start;gap:11px;
+ min-height:118px;margin-top:20px;padding:18px 25px;
+ border-radius:7px;background:#262e2a;color:#fff0d7;
+ text-decoration:none;touch-action:manipulation
+}
+.home-door img,.home-door::before,.home-door::after{position:absolute;inset:0;pointer-events:none}
+.home-door img{z-index:-3;left:auto;width:68%;height:100%;object-fit:cover;object-position:50% 46%}
+.home-door::before{content:"";z-index:-2;
+ background:linear-gradient(0deg,#170f0f45,transparent 37%),
+ linear-gradient(90deg,#262e2a 0%,#262e2a 33%,#242d2aea 47%,#211e1b28 70%,transparent)}
+.home-door::after{content:"";border:1px solid #dbc18d88;border-radius:inherit;transition:border-color .3s}
+.home-door:hover::after,.home-door:focus-visible::after{border-color:#f0d3a0}
+.door-name,.door-action{display:flex;align-items:center;gap:10px}
+.door-name{font:400 24px/1.35 'Noto Serif KR','Batang','바탕',serif;letter-spacing:-.045em}
+.door-name small{font:500 10px/1.5 system-ui,sans-serif;color:#ffda99;letter-spacing:.07em;padding:0 5px;border:1px solid #d6bb8b80;border-radius:4px;background:#2b2d22bf}
+.door-action{color:#ecdcbf;font-size:15px;letter-spacing:-.018em}
+.door-action svg{fill:none;stroke:#edd6aa;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+@media(min-width:701px){
+ body[data-screen='entry'] .entry-copy{padding-top:clamp(104px,13svh,144px)}
+ .entry-copy .eyebrow{margin-bottom:clamp(14px,2.4svh,26px)}
+ .entry-copy .emotion-grid{margin-top:clamp(16px,3svh,30px)}
+ .entry-copy h1{font-size:clamp(29px,2.6vw,39px);line-height:1.52}
+ body[data-screen='entry'] footer{margin-top:36px}
+}
+@media(min-width:701px) and (max-height:800px){
+ body[data-screen='entry'] header{top:22px}
+ body[data-screen='entry'] .entry-copy{padding-top:92px}
+ .entry-copy .emotion-card{min-height:82px;padding:12px 16px}
+ .entry-copy .emotion-grid{gap:10px;margin-top:18px}
+ .home-door{min-height:104px;margin-top:16px}
+}
+@media(max-width:700px){
+ .home-door{min-height:clamp(94px,13.2svh,114px);padding:15px 17px;gap:9px;margin-top:17px}
+ .door-name{font-size:20px;gap:8px}
+ .door-action{font-size:14px;gap:8px}
+ .door-name small{font-size:9px}
+ .home-door img{width:66%}
+ .home-door::before{background:linear-gradient(0deg,#170f0f4a,transparent 38%),linear-gradient(90deg,#262e2a 34%,#242d2ae8 50%,#211e1b28 71%,transparent)}
+ body[data-screen='entry'] .entry-copy h1{font-size:clamp(21px,7.15vw,28px);line-height:1.54}
+ body[data-screen='entry'] .emotion-card small{letter-spacing:-.025em}
+ body[data-screen='entry'] .emotion-icon{line-height:1.04}
+ body[data-screen='entry'] .emotion-card strong{line-height:1.36}
+ body[data-screen='entry'] .emotion-card{padding:11px 12px;min-height:110px}
+}
+@media(max-width:700px) and (max-height:770px){
+ body[data-screen='entry'] header{top:max(13px,env(safe-area-inset-top))}
+ body[data-screen='entry'] .entry-copy{padding-top:max(79px,calc(env(safe-area-inset-top) + 60px))}
+ body[data-screen='entry'] .entry-copy .eyebrow{margin-bottom:9px}
+ body[data-screen='entry'] .emotion-grid{margin-top:14px}
+ body[data-screen='entry'] .emotion-card{min-height:102px;padding:9px 10px}
+ body[data-screen='entry'] .emotion-card small{margin-top:4px;line-height:1.42}
+ body[data-screen='entry'] .emotion-icon{margin-bottom:3px;font-size:21px}
+ .home-door{margin-top:13px;min-height:91px}
+}
+@media(max-width:350px){
+ .home-door{padding-inline:12px}.door-name{font-size:18px}.door-action{font-size:13px}
+ .home-door::before{background:linear-gradient(90deg,#262e2a 34%,#242d2af0 54%,transparent 84%)}
+}
+/* Fade through the same colour in both documents. */
+#threshold{position:fixed;inset:0;z-index:100;opacity:0;background:#141819;pointer-events:none;transition:opacity .58s cubic-bezier(.4,0,.35,1)}
+.leaving #threshold{opacity:1;pointer-events:auto}
+html:has(#room){background:#141819}
+html.arriving body{opacity:0}
+html.inside body{opacity:1;transition:opacity .92s cubic-bezier(.27,.08,.23,1)}
+.return-home{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 7px;color:#fff1d8;text-decoration:none;text-shadow:0 1px 5px #261810;font-size:1rem;pointer-events:auto}
+.return-home svg{width:21px;height:21px}
+.return-home:focus-visible{outline:2px solid #ffe2af}
+@media(max-width:360px){.return-home{gap:4px;padding:0 3px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){#threshold,html.inside body{transition:none}}
+html.reduce-arrival.inside body,html.reduce-arrival #threshold{transition:none}
+@media(max-width:700px){
+ body[data-screen='entry'] .entry-copy h1{font-size:clamp(21px,6.94vw,28px)}
+ body[data-screen='entry'] .emotion-card small{text-wrap:balance}
+}
+/* Only visible when a slow load keeps the room behind the curtain. */
+html.arriving::before{content:"";position:fixed;inset:0;opacity:0;background:url("winter/window.svg") no-repeat center / 32px 34px;animation:window-wait .55s .85s forwards}
+@keyframes window-wait{to{opacity:.6}}
+@media(prefers-reduced-motion:reduce){html.arriving::before{animation:none;opacity:.6}}
