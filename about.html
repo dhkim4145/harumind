@@ -8,200 +8,65 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/marks/app/favicon-32.png">
   <link rel="apple-touch-icon" href="/marks/app/favicon-180.png">
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0c0c10;
-      --ink-1: rgba(234, 230, 222, 0.92);
-      --ink-2: rgba(234, 230, 222, 0.72);
-      --ink-3: rgba(234, 230, 222, 0.42);
-      --ink-4: rgba(234, 230, 222, 0.26);
-      --hair: rgba(234, 230, 222, 0.14);
-      --accent: #c4a882;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100dvh;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--ink-1);
-      font-family: "Noto Sans KR", sans-serif;
-      font-weight: 300;
-      word-break: keep-all;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    }
-
-    .page {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 720px);
-      margin: 0 auto;
-      padding: 64px 24px calc(64px + env(safe-area-inset-bottom, 0px));
-    }
-
-    .wordmark {
-      margin-bottom: 48px;
-      color: var(--accent);
-      font-family: "Noto Serif KR", serif;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      opacity: 0.6;
-    }
-
-    h1,
-    h2 {
-      font-family: "Noto Serif KR", serif;
-    }
-
-    h1 {
-      margin-bottom: 14px;
-      color: var(--ink-1);
-      font-size: 24px;
-      font-weight: 300;
-      line-height: 1.5;
-      letter-spacing: -0.01em;
-    }
-
-    .lead {
-      max-width: 580px;
-      color: var(--ink-2);
-      font-size: 14px;
-      line-height: 1.95;
-      letter-spacing: 0.005em;
-    }
-
-    section {
-      margin-top: 38px;
-    }
-
-    h2 {
-      margin-bottom: 12px;
-      color: var(--ink-2);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-      letter-spacing: 0.01em;
-    }
-
-    p {
-      margin-bottom: 12px;
-      color: rgba(234, 230, 222, 0.58);
-      font-size: 13px;
-      line-height: 1.95;
-      letter-spacing: 0.005em;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--hair);
-    }
-
-    a {
-      color: rgba(196, 168, 130, 0.76);
-      font-size: 11px;
-      line-height: 1.6;
-      text-underline-offset: 3px;
-    }
-
-    a:focus-visible {
-      outline: 1px solid rgba(196, 168, 130, 0.38);
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 440px) {
-      .page {
-        padding: 48px 22px calc(48px + env(safe-area-inset-bottom, 0px));
-      }
-
-      .wordmark {
-        margin-bottom: 36px;
-      }
-    }
-  </style>
-<meta name="description" content="여섯 감정의 방에서 하루를 마감하는 방법과 감정을 고르지 않고도 쉬어 갈 수 있는 하루마음의 집을 소개합니다.">
+  <meta name="theme-color" content="#101c20">
+<style>
+:root{color-scheme:dark;background:#101c20;color:#f5efe3;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{background:radial-gradient(ellipse at 95% 0,#233635 0,transparent 60%);min-height:100svh;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #e6d3a7;outline-offset:4px}
+main{width:min(86%,640px);margin:auto;padding:clamp(20px,5vh,58px) 0 max(32px,env(safe-area-inset-bottom))}
+nav,footer{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:14px;color:#ccd3cb}
+nav{padding-bottom:16px;border-bottom:1px solid #d8d4bc38}
+.logo{display:block;width:91px;aspect-ratio:3.38;background:url(/word-dark.png) center/200% auto;mix-blend-mode:screen}
+header{margin:clamp(40px,7vh,80px) 0 40px}
+h1,h2{font:400 clamp(28px,5vw,36px)/1.5 "Noto Serif KR","Batang",serif;letter-spacing:-.045em}
+h2{font-size:20px;color:#e6d4b1;margin-bottom:10px}
+p{font-size:16px;line-height:1.95;color:#c1cec7;letter-spacing:-.02em;text-wrap:pretty}
+header p{margin-top:12px}section+section{margin-top:32px}
+footer{margin-top:44px;border-top:1px solid #d8d4bc38;padding-top:16px}
+@media(max-width:480px){p{font-size:15px}nav,footer{font-size:13px}section+section{margin-top:26px}}
+</style>
+<meta name="description" content="오늘의 마음에 가까운 방을 고르고, 작은 소리와 빛 속에서 하루를 마무리하는 감정 웹앱을 소개합니다.">
 <link rel="canonical" href="https://harumind.kr/about.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="하루마음">
 <meta property="og:title" content="감정 웹앱 소개 | 하루마음">
-<meta property="og:description" content="여섯 감정의 방에서 하루를 마감하는 방법과 감정을 고르지 않고도 쉬어 갈 수 있는 하루마음의 집을 소개합니다.">
+<meta property="og:description" content="오늘의 마음에 가까운 방을 고르고, 작은 소리와 빛 속에서 하루를 마무리하는 감정 웹앱을 소개합니다.">
 <meta property="og:url" content="https://harumind.kr/about.html">
 <meta property="og:image" content="https://harumind.kr/og-image.png">
 <meta property="og:image:alt" content="감정 웹앱 소개 | 하루마음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="감정 웹앱 소개 | 하루마음">
-<meta name="twitter:description" content="여섯 감정의 방에서 하루를 마감하는 방법과 감정을 고르지 않고도 쉬어 갈 수 있는 하루마음의 집을 소개합니다.">
+<meta name="twitter:description" content="오늘의 마음에 가까운 방을 고르고, 작은 소리와 빛 속에서 하루를 마무리하는 감정 웹앱을 소개합니다.">
 <meta name="twitter:image" content="https://harumind.kr/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://harumind.kr/#brand", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "logo": "https://harumind.kr/marks/home/brand-512.png", "sameAs": ["https://www.youtube.com/@harumindlab", "https://blog.naver.com/harumindlab", "https://www.instagram.com/harumindlab/"], "description": "일상의 작은 순간을 이야기와 음악, 디지털 공간으로 만드는 한국의 창작 브랜드입니다."}, {"@type": "WebSite", "@id": "https://harumind.kr/#website", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://harumind.kr/#brand"}}, {"@type": "WebPage", "@id": "https://harumind.kr/about.html#page", "url": "https://harumind.kr/about.html", "inLanguage": "ko-KR", "name": "감정 웹앱 소개 | 하루마음", "description": "여섯 감정의 방에서 하루를 마감하는 방법과 감정을 고르지 않고도 쉬어 갈 수 있는 하루마음의 집을 소개합니다.", "isPartOf": {"@id": "https://harumind.kr/#website"}, "publisher": {"@id": "https://harumind.kr/#brand"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://harumind.kr/#brand", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "logo": "https://harumind.kr/marks/home/brand-512.png", "sameAs": ["https://www.youtube.com/@harumindlab", "https://blog.naver.com/harumindlab", "https://www.instagram.com/harumindlab/"], "description": "일상의 작은 순간을 이야기와 음악, 디지털 공간으로 만드는 한국의 창작 브랜드입니다."}, {"@type": "WebSite", "@id": "https://harumind.kr/#website", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://harumind.kr/#brand"}}, {"@type": "WebPage", "@id": "https://harumind.kr/about.html#page", "url": "https://harumind.kr/about.html", "inLanguage": "ko-KR", "name": "감정 웹앱 소개 | 하루마음", "description": "오늘의 마음에 가까운 방을 고르고, 작은 소리와 빛 속에서 하루를 마무리하는 감정 웹앱을 소개합니다.", "isPartOf": {"@id": "https://harumind.kr/#website"}, "publisher": {"@id": "https://harumind.kr/#brand"}}]}</script>
 </head>
 <body>
-  <main class="page">
-    <div class="wordmark">하루마음 2.1</div>
-
-    <header>
-      <h1>하루마음 harumind 소개</h1>
-      <p class="lead">하루마음은 오늘의 감정을 조용히 인정하고 하루를 마감하거나, 그저 잠시 쉬어 갈 수 있는 공간입니다.</p>
-    </header>
-
-    <section aria-labelledby="about-experience">
-      <h2 id="about-experience">하루를 닫는 짧은 시간</h2>
-      <p>하루마음은 감정을 맞히거나 평가하고, 분석하거나 진단하지 않습니다. 감정을 바꾸거나 더 나은 상태로 만들도록 요구하지도 않습니다. 오늘의 마음을 충분히 설명하거나 정리하지 못해도 그대로 이용할 수 있습니다.</p>
-      <p>정답을 고르는 대신 오늘 가장 가까웠던 감정을 인정하고 잠깐 머뭅니다. 무언가를 성취하는 과정이 아니라, 짧게 머문 뒤 “오늘은 여기까지입니다”라고 하루를 조용히 닫는 경험입니다.</p>
-    </section>
-
-    <section aria-labelledby="about-emotions">
-      <h2 id="about-emotions">여섯 감정의 방</h2>
-      <p>피곤함, 쓸쓸함, 공허함, 불안함, 복잡함, 괜찮음 가운데 오늘에 가까운 감정을 하나 고릅니다.</p>
-        <p>감정을 고르면 그 마음에 맞는 방으로 바로 들어갑니다. 문장을 읽으며 공간과 빛에 잠시 머물고, 원할 때 “오늘 닫기”를 누르면 같은 방에서 마감 문구를 만납니다. 소리와 빛의 조절은 선택 사항이며, 정해진 시간을 채울 필요는 없습니다.</p>
-      <p>이 과정에는 점수, 연속 이용 기록, 감정 결과표가 없습니다. 진행을 평가하거나 다른 날과 비교하지 않습니다.</p>
-    </section>
-
-    <section aria-labelledby="about-house">
-      <h2 id="about-house">하루마음의 집 <small lang="en">BETA</small></h2>
-      <p>감정을 고르지 않아도 괜찮습니다. 그저 잠시 쉬고 싶은 날에는 첫 화면에서 ‘하루마음의 집’으로 들어오세요.</p>
-      <p>첫 번째 공간은 겨울 거실입니다. 안락의자에 앉아 눈 내리는 골목을 바라보세요. 오른쪽으로 시선을 돌리면 스탠드와 책장이 보입니다. 불빛을 조절하거나 라디오를 켜고 다시 창밖을 바라보며 서하의 목소리를 들을 수 있습니다.</p>
-      <p>창밖의 빛은 기기 시각에 따라 바뀝니다. 시계 버튼을 누르면 원하는 시간대에 머물거나 노을을 다시 볼 수 있습니다.</p>
-    </section>
-
-    <section aria-labelledby="about-data">
-      <h2 id="about-data">기록과 이용 정보</h2>
-      <p>하루마음은 계정이나 감정 일기를 요구하지 않습니다. 사용자가 고른 감정은 현재의 마감 흐름에만 사용되며, 감정 선택과 완료 기록은 저장하지 않습니다.</p>
-      <p>다시 찾아왔을 때 낯설지 않도록 겨울 거실의 스탠드 밝기와 마지막으로 바라본 방향을 이 브라우저에만 남깁니다. 브라우저에서 하루마음의 사이트 데이터를 지우면 두 설정도 사라집니다.</p>
-      <p>사운드는 기본적으로 꺼져 있고 사용자가 직접 켠 경우에만 작동합니다. 방을 바꾸면 소리는 다시 꺼지며, 사운드 설정은 별도로 저장하지 않습니다. 서비스 안정성과 사용성 개선을 위해 Google Analytics 이용 통계를 확인합니다.</p>
-    </section>
-
-    <section aria-labelledby="about-content">
-      <h2 id="about-content">하루 끝에 남는 것</h2>
-      <p>하루마음은 웹앱과 함께 ‘어른의 밤’, ‘오늘 한 장면’을 통해 하루 끝에 남는 감정과 장면을 글과 콘텐츠로 다룹니다.</p>
-    </section>
-
-    <footer>
-      <a href="/app/">웹앱으로 돌아가기</a>
-      <a href="privacy.html">개인정보처리방침</a>
-    </footer>
-  </main>
-</body>
-</html>
+<main>
+  <nav aria-label="돌아가기">
+    <a href="/#home" aria-label="하루마음 공식 홈으로"><span class="logo" aria-hidden="true"></span></a>
+    <a href="/app/">감정 선택으로 돌아가기</a>
+  </nav>
+  <header>
+    <h1>하루마음 웹앱 소개</h1>
+    <p>하루를 마치기 전, 지금 마음에 가장 가까운 방에서 잠시 쉬어 가세요. 오늘 있었던 일을 글로 남기거나 이유를 설명할 필요는 없어요.</p>
+  </header>
+  <section>
+    <h2>여섯 개의 방</h2>
+    <p>피곤한 날에는 낮은 의자가 놓인 방으로, 마음이 앞서는 날에는 비 내리는 창가로 들어가 보세요. 여섯 가지 마음마다 다른 풍경과 짧은 문장이 기다립니다.</p>
+  </section>
+  <section>
+    <h2>머무는 동안</h2>
+    <p>방 안의 빛을 조절하거나 작은 소리를 켜 보세요. 글을 잠시 내려놓고 싶을 때는 ‘공간만 보기’를 누르세요. 충분히 머물렀다면 ‘오늘 닫기’로 하루를 마칠 수 있어요.</p>
+  </section>
+  <section>
+    <h2>기록에 관해</h2>
+    <p>감정 선택과 완료 기록은 저장하지 않습니다. 서비스 개선을 위해 Google Analytics로 방문 통계를 확인합니다.</p>
+  </section>
+  <footer>
+    <a href="/#home">하루마음 공식 홈</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+  </footer>
+</main>
+</body></html>
