@@ -5,21 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#201718">
 <title>겨울 거실 | 하루마음의 집 BETA</title>
-<link rel="icon" href="window.svg">
+
 <link rel="preload" href="window.webp" as="image">
 <link rel="preload" href="radio.webp" as="image">
 <link rel="stylesheet" href="room.css?v=8">
-<link rel="canonical" href="https://harumind.kr/winter/">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="눈 내리는 창가에 앉아 잠시 쉬어 가세요. 오른쪽 책장에는 서하의 라디오와 따뜻한 스탠드가 있습니다.">
-<meta property="og:title" content="겨울 거실 | 하루마음의 집 BETA">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://harumind.kr/winter/">
-<meta property="og:image" content="https://harumind.kr/house.webp">
-<meta property="og:description" content="눈 내리는 창가에 앉아 서하의 하루마음 라디오를 들어보세요.">
+
 <style>html.arriving,html.arriving body{background:#141819}html.arriving body{opacity:0}</style>
 <link rel="stylesheet" href="../door.css">
-<script src="../door.js" defer></script>
+<script src="/arrival.js" defer></script>
+
+<meta name="referrer" content="same-origin">
+<link rel="apple-touch-icon" sizes="180x180" href="/marks/house/favicon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/marks/house/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/marks/house/favicon-16.png">
+<meta name="description" content="눈 내리는 창가에 앉아 잠시 쉬어 가세요. 오른쪽 책장에는 서하의 라디오와 따뜻한 스탠드가 있습니다.">
+<link rel="canonical" href="https://harumind.kr/winter/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="하루마음">
+<meta property="og:title" content="겨울 거실 | 하루마음의 집 BETA">
+<meta property="og:description" content="눈 내리는 창가에 앉아 잠시 쉬어 가세요. 오른쪽 책장에는 서하의 라디오와 따뜻한 스탠드가 있습니다.">
+<meta property="og:url" content="https://harumind.kr/winter/">
+<meta property="og:image" content="https://harumind.kr/house.webp">
+<meta property="og:image:alt" content="겨울 거실 | 하루마음의 집 BETA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="겨울 거실 | 하루마음의 집 BETA">
+<meta name="twitter:description" content="눈 내리는 창가에 앉아 잠시 쉬어 가세요. 오른쪽 책장에는 서하의 라디오와 따뜻한 스탠드가 있습니다.">
+<meta name="twitter:image" content="https://harumind.kr/house.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://harumind.kr/#brand", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "logo": "https://harumind.kr/marks/home/brand-512.png", "sameAs": ["https://www.youtube.com/@harumindlab", "https://blog.naver.com/harumindlab", "https://www.instagram.com/harumindlab/"], "description": "일상의 작은 순간을 이야기와 음악, 디지털 공간으로 만드는 한국의 창작 브랜드입니다."}, {"@type": "WebSite", "@id": "https://harumind.kr/#website", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://harumind.kr/#brand"}}, {"@type": "WebPage", "@id": "https://harumind.kr/winter/#page", "url": "https://harumind.kr/winter/", "inLanguage": "ko-KR", "name": "겨울 거실 | 하루마음의 집 BETA", "description": "눈 내리는 창가에 앉아 잠시 쉬어 가세요. 오른쪽 책장에는 서하의 라디오와 따뜻한 스탠드가 있습니다.", "isPartOf": {"@id": "https://harumind.kr/#website"}, "publisher": {"@id": "https://harumind.kr/#brand"}}]}</script>
 </head>
 <body>
 <div class="ambience" aria-hidden="true"><div></div><div id="dayAir"></div><div id="horizon"></div><div id="tint"></div></div>
@@ -45,7 +58,7 @@
 </div>
 <audio id="broadcast" preload="none" src="seoha-ep03.mp3"></audio>
 <header class="ui">
-<a class="return-home" href="../" id="home" aria-label="하루마음 첫 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 11 9.5-8 9.5 8M5 9v11h5v-6h4v6h5V9"/></svg>첫 화면</a>
+<a class="return-home" href="/" id="home" aria-label="하루마음 첫 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 11 9.5-8 9.5 8M5 9v11h5v-6h4v6h5V9"/></svg>공식 홈</a>
 <div class="actions">
 <button id="timeKey" aria-label="시간대 선택" title="시간대 선택" aria-controls="timePanel" aria-expanded="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 6.5V12l3.6 2.2"/></svg></button>
 <button id="lights" aria-label="스탠드 밝기 조절" title="스탠드 밝기 조절" aria-expanded="false" aria-controls="dimmer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3.5h9l3.4 10h-15.8zM12 13.5V21m-4 0h8m1-7.5V17"/></svg></button>
@@ -94,5 +107,5 @@
 <script src="lamp.js?v=8"></script>
 <script src="daylight.js?v=8"></script>
 <script src="evening.js?v=8"></script>
-<script src="room.js?v=8"></script>
+<script src="room.js?v=9"></script>
 <div id="threshold" aria-hidden="true"></div></body></html>

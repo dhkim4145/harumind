@@ -199,3 +199,8 @@ Promise.all([still.decode(),right.decode()]).then(async()=>{
  ready=true;visited=true;room.classList.add('ready');$('timeKey').disabled=false;
  reveal(6200);
 }).catch(()=>{$('status').hidden=false});
+
+window.addEventListener('pointermove',event=>{
+ if(event.pointerType==='mouse'&&room.classList.contains('quiet'))reveal(4500);
+},{passive:true});
+room.addEventListener('focusin',()=>reveal(4500));

@@ -15,5 +15,8 @@
   ],
   "theme_color": "#101c20",
   "background_color": "#101c20",
-  "display": "standalone"
+  "display": "standalone",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/"
 }
