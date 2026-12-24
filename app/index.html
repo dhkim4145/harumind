@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="experience-r06/style.css?v=20261219-mobile1">
 
-<style>.ciword{display:block;position:relative;width:91px;aspect-ratio:3.38;overflow:hidden;mix-blend-mode:screen}.ciword img{position:absolute;width:200%;max-width:none;left:-50%;top:50%;transform:translateY(-50%)}.brand{display:flex;align-items:center}@supports (mask-mode:luminance){.ciword{mix-blend-mode:normal;background:#fff5e4;mask:url(/word-dark.png) center/200% auto no-repeat;mask-mode:luminance}.ciword img{visibility:hidden}}
+<style>.brand{display:flex;align-items:center}.ciword{display:block;width:clamp(80px,22vw,91px);position:relative;aspect-ratio:3.38}.ciword img{position:absolute;width:112.2%;max-width:none;height:auto;left:-1.1796729%;top:50%;transform:translateY(-50%)}
 /* Keep the six room choices in the normal flow on small screens. */
 body[data-screen="entry"] #entry{margin-block:auto}
 body[data-screen="entry"] .entry-copy{padding-top:max(108px,calc(env(safe-area-inset-top) + 74px))}
@@ -82,7 +82,7 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 </head>
 <body data-screen="entry" data-phase="open"><main class="experience">
 <div class="scene-wrap" id="scene-wrap" aria-hidden="true"><div class="fallback-room"><div class="fallback-window"></div><div class="fallback-light"></div><div class="fallback-chair"></div></div><canvas id="room-canvas"></canvas></div><div class="veil" aria-hidden="true"></div>
-<header><a class="brand" href="/#home" aria-label="하루마음 공식 홈으로"><span class="ciword"><img src="/word-dark.png" alt="하루마음"></span></a><div class="header-right"><button class="text-button view-control" id="view" aria-pressed="false" hidden>공간만 보기</button><button class="sound-control" id="sound" aria-pressed="false" aria-label="작은 소리 켜기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4z"/><path id="sound-mark" d="m16 9 5 6m0-6-5 6"/></svg><span id="sound-label">소리 꺼짐</span></button></div></header>
+<header><a class="brand" href="/#home" aria-label="하루마음 공식 홈으로"><span class="ciword"><img src="/harumind-d110-cream.png" alt="하루마음"></span></a><div class="header-right"><button class="text-button view-control" id="view" aria-pressed="false" hidden>공간만 보기</button><button class="sound-control" id="sound" aria-pressed="false" aria-label="작은 소리 켜기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4z"/><path id="sound-mark" d="m16 9 5 6m0-6-5 6"/></svg><span id="sound-label">소리 꺼짐</span></button></div></header>
 <section class="screen" id="entry" aria-labelledby="entry-title"><div class="entry-copy"><p class="eyebrow">하루의 끝에서, 잠시</p><h1 id="entry-title" tabindex="-1">오늘 하루,<br>어떤 감정이 가장 가까웠나요</h1><div class="emotion-grid" id="emotion-list" aria-label="감정 선택"></div></div><div class="scene-caption" aria-hidden="true"><span class="short-rule"></span><p>서로 다른 마음, 여섯 개의 방<small>각자의 속도로 머무는 시간.</small></p></div></section>
 <section class="screen" id="stay" aria-labelledby="room-title" hidden inert>
 <div class="stay-copy"><button class="text-button back" id="back">감정 선택으로</button><p class="eyebrow" id="room-title" tabindex="-1">피곤함 · 불을 낮추는 방</p><div class="reading" id="reading"><p class="quote" id="quote"></p><h2 id="closing-note" class="closing-note" tabindex="-1" hidden></h2></div></div>

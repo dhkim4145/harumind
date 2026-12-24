@@ -17,7 +17,7 @@ a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #e6d3a7;outl
 main{width:min(86%,640px);margin:auto;padding:clamp(20px,5vh,58px) 0 max(32px,env(safe-area-inset-bottom))}
 nav,footer{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:14px;color:#ccd3cb}
 nav{padding-bottom:16px;border-bottom:1px solid #d8d4bc38}
-.logo{display:block;width:91px;aspect-ratio:3.38;background:url(/word-dark.png) center/200% auto;mix-blend-mode:screen}
+.logo{display:block;width:clamp(80px,22vw,91px);aspect-ratio:3.38;position:relative}.logo img{position:absolute;width:112.2%;max-width:none;height:auto;left:-1.1796729%;top:50%;transform:translateY(-50%)}
 header{margin:clamp(40px,7vh,80px) 0 40px}
 h1,h2{font:400 clamp(28px,5vw,36px)/1.5 "Noto Serif KR","Batang",serif;letter-spacing:-.045em}
 h2{font-size:20px;color:#e6d4b1;margin-bottom:10px}
@@ -45,7 +45,7 @@ footer{margin-top:44px;border-top:1px solid #d8d4bc38;padding-top:16px}
 <body>
 <main>
   <nav aria-label="돌아가기">
-    <a href="/#home" aria-label="하루마음 공식 홈으로"><span class="logo" aria-hidden="true"></span></a>
+    <a href="/#home" aria-label="하루마음 공식 홈으로"><span class="logo"><img src="/harumind-d110-cream.png" alt="하루마음"></span></a>
     <a href="/app/">감정 선택으로 돌아가기</a>
   </nav>
   <header>
