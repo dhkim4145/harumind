@@ -14,8 +14,10 @@ function muteView(){
    btn.setAttribute('aria-label',quiet?'환경음 켜기':'환경음 끄기');
    btn.setAttribute('aria-pressed',String(!quiet));
    if(btn!==vol)(btn.querySelector('span')||btn).textContent=btn.getAttribute('aria-label');
+   const mark=btn.querySelector('#soundInk, #ink');
+   if(mark)mark.setAttribute('d',quiet?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8M19 5q7 7 0 14');
  }
- get('soundInk').setAttribute('d',quiet?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8M19 5q7 7 0 14')
+
 }
 function mix(){
  if(!bed)return;
@@ -107,12 +109,12 @@ function visit(next,walk=true){
  hold.disabled=vol.disabled=skip.disabled=false;
  ctx.clearRect(0,0,18,18);veil.style.backgroundImage='url('+cover+')';film.poster=cover;
  frame=document.createElement('iframe');frame.allowFullscreen=true;frame.inert=true;frame.title=room()?'하루마음의 집 · 겨울 거실':'하루마음의 집 · 겨울 마당';
- frame.src=base+path+'?v=6&time='+mode+'&arrival='+period;holder.replaceChildren(frame);
+ frame.src=base+path+'?v=7&time='+mode+'&arrival='+period;holder.replaceChildren(frame);
  msg();muteView();exit.focus({preventScroll:true});
  if(!walk||reduce.matches){finish();return}
  film.onended=()=>{if(rev===token)finish(true)};
  film.onerror=()=>{if(rev===token)finish()};
- film.src=base+period+(room()?'-b.mp4':'-a.mp4?v=6');play()
+ film.src=base+period+(room()?'-b.mp4?v=7':'-a.mp4?v=7');play()
 }
 function enter(e){
  e.preventDefault();if(space)return;

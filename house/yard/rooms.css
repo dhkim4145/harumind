@@ -18,11 +18,13 @@
 #room.byWindow .dock{background:linear-gradient(transparent 32%,#190e0d72)}
 #room .prop:focus-visible{outline-offset:-5px}
 .ambience>div:first-child{background-image:url(winter-window.webp)}
-#puzzle:before{width:91px;height:91px;opacity:.94;background:radial-gradient(closest-side,#fffcdc 3%,#fff3ac 13%,#efa436bd 23%,#8c4a1888 39%,#7d410e30 60%,transparent)}
-#puzzle:after{width:49px;height:54px;background:#fffef1;opacity:1;clip-path:polygon(50% 0,59% 35%,66% 42%,100% 50%,66% 58%,59% 65%,50% 100%,41% 65%,34% 58%,0 50%,34% 42%,41% 35%);box-shadow:none}
-@keyframes pageLight{0%,10%{scale:.75;opacity:.75}38%{scale:1.36;opacity:1}100%{scale:1}}
+/* Brief warm sheen on the page, at rest a small catchlight. */
+#puzzle{--tilt:-23deg;--x:68%;--y:25%}
+#puzzle:before{width:57px;height:43px;opacity:.72;background:radial-gradient(ellipse closest-side,#fff6ce 5%,#ffe0a092 22%,#c6712945 42%,transparent 91%)}
+#puzzle:after{width:27px;height:5px;border-radius:90%;opacity:.82;box-shadow:0 0 7px #ffd48166;background:linear-gradient(90deg,transparent,#fff6c9 22%,#fffef3 50%,#fff7d7 76%,transparent)}
+@keyframes pageLight{0%,10%{opacity:.48}47%{opacity:1;scale:1.2}100%{opacity:.82}}
 @media(prefers-reduced-motion:no-preference){
- #room.ready.byWindow:not(:has(#motion[aria-label$="움직이기"])) #puzzle:not([hidden]):after{transform-origin:0 0;animation:pageLight 2.45s ease-in-out both}
+ #room.ready.byWindow:not(:has(#motion[aria-label$="움직이기"])) #puzzle:not([hidden]):after{transform-origin:0 0;animation:pageLight 2.75s ease-in-out}
 }
 #toolSheet{color:#fff1dc;width:min(370px,92vw);max-height:92dvh;margin:auto;padding:0;border:1px solid #efc78650;border-radius:18px;background:#2e1f1a;box-shadow:0 20px 100px #27170860;word-break:keep-all;letter-spacing:-.025em}
 #toolSheet::backdrop{background:#211d1ad1}

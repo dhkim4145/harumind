@@ -21,3 +21,8 @@ body:before{content:'';position:fixed;inset:-15%;background:center / cover var(-
 @media(max-height:490px){.frame,.frame.wideMode{width:min(100vw,calc(100dvh - 96px))}.bar{padding:0;min-height:44px}.bar #place{display:none}}
 @media(max-width:365px){#place{font-size:13px}.bar{padding:0 6px}.bar button{font-size:13px}}
 @media(max-height:360px){#crest{padding:0}#card .detailCrop{display:none}#floor{padding:0}}
+
+#audio{border-radius:24px}
+#audio[aria-pressed="true"] svg{color:#ffdd9d}
+#audio:focus:not(:focus-visible){outline:none}
+#audio:focus-visible{outline:2px solid #ffdd9d;outline-offset:2px}
