@@ -1,0 +1,26 @@
+body:has(#journey[open]){overflow:hidden}
+#journey{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;background:#291917;color:#fff6ed;border:0;overflow:hidden}
+#journey::backdrop{background:#291917}
+#inside,#cinema,#journey iframe{position:absolute;inset:0;border:0;width:100%;height:100%}
+#inside{opacity:0;transform-origin:0 0}
+#cinema{display:grid;place-items:center;isolation:isolate;overflow:hidden}
+#veil{position:absolute;inset:-12%;width:124%;height:124%;background:center / cover url(poster.jpg);filter:blur(5vmin) brightness(.47) saturate(.8);pointer-events:none}
+.screen{width:min(100vw,calc(100dvh - 136px),960px);position:relative;aspect-ratio:1}
+#film{display:block;width:100%;height:100%;object-fit:contain;box-shadow:0 10px 66px #180c0a26}
+.strip{position:absolute;left:0;right:0;display:flex;align-items:center;gap:15px;min-height:60px;text-shadow:0 2px 7px #20090066;font:16px var(--serif)}
+.above{bottom:100%}.below{top:100%}
+.strip button{font:14px var(--sans);min-height:44px;display:flex;align-items:center;justify-content:center;min-width:44px;gap:7px;color:inherit;text-shadow:inherit}
+.strip button:hover{color:#ffce90}
+.strip svg{width:20px;height:20px}
+#exitPath,#skipFilm{margin-left:auto}
+#exitPath{justify-content:flex-end}
+#journey :focus-visible{outline-color:#ffce90}
+#note{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:14px var(--sans);background:#291717cb;color:#fff6ea;border-radius:20px;white-space:nowrap;padding:9px 17px}
+@media(max-width:760px){.strip{padding:0 max(16px,env(safe-area-inset-left));gap:6px}.colophon small{font-size:11px}}
+@media(max-height:490px){.screen{width:calc(100dvh - 98px)}.strip{min-height:46px;padding:0;gap:2px}.strip button{font-size:14px}.strip{left:-32px;right:-32px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-height:320px){.strip.above>span{display:none}}
+
+/* Keep focus scrolling from shifting the controls into the overscan of the blurred backdrop. */
+#cinema{overflow:clip}

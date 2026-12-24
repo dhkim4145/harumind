@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- HARUMIND HOME 1.0 -->
+<!-- HARUMIND HOME 1.0 · HOUSE 02-D -->
 <script>
 if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)
     && !location.hash && !location.search && !document.referrer
@@ -16,7 +16,7 @@ if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone ==
 <title>하루마음 | HARUMIND 공식 홈페이지</title>
 
 <link rel="preload" as="font" type="font/woff" href="serif.woff" crossorigin>
-<link rel="preload" as="image" href="alley.webp">
+<script src="house/dec/time.js"></script>
 <link rel="stylesheet" href="page.css?ci=d110-r05">
 
 <meta name="referrer" content="same-origin">
@@ -52,6 +52,8 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 }
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://harumind.kr/#brand", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "logo": "https://harumind.kr/marks/home/brand-512.png", "sameAs": ["https://www.youtube.com/@harumindlab", "https://blog.naver.com/harumindlab", "https://www.instagram.com/harumindlab/"], "description": "일상의 작은 순간을 이야기와 음악, 디지털 공간으로 만드는 한국의 창작 브랜드입니다."}, {"@type": "WebSite", "@id": "https://harumind.kr/#website", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://harumind.kr/#brand"}}, {"@type": "WebPage", "@id": "https://harumind.kr/#page", "url": "https://harumind.kr/", "inLanguage": "ko-KR", "name": "하루마음 | HARUMIND 공식 홈페이지", "description": "하루마음은 일상의 작은 순간을 이야기와 음악, 디지털 공간으로 만드는 한국의 창작 브랜드입니다. 서하의 라디오를 듣고, 여섯 감정의 방과 겨울 거실을 만나 보세요.", "isPartOf": {"@id": "https://harumind.kr/#website"}, "publisher": {"@id": "https://harumind.kr/#brand"}, "hasPart": {"@id": "https://harumind.kr/#radio"}}, {"@type": "RadioEpisode", "@id": "https://harumind.kr/#radio", "url": "https://harumind.kr/#radio", "name": "세탁소 지나서 왼쪽", "episodeNumber": 3, "inLanguage": "ko-KR", "partOfSeries": {"@type": "RadioSeries", "name": "하루마음 라디오"}, "associatedMedia": {"@type": "AudioObject", "contentUrl": "https://harumind.kr/winter/seoha-ep03.mp3", "encodingFormat": "audio/mpeg", "duration": "PT5M55S"}}]}</script>
+<link rel="stylesheet" href="house/dec/path.css">
+<link rel="stylesheet" href="house/dec/alley.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
@@ -85,11 +87,18 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <div class="quick"><a href="#radio" class="under"><svg><use href="#mic"/></svg>서하의 방송국 가기</a><a class="app-link" href="/app/"><svg aria-hidden="true"><use href="#moon"/></svg>감정 마감하기</a></div>
 </div>
 <div class="art">
-<a class="window" href="#radio" aria-label="하루마음 라디오 창문으로 서하의 방송국에 들어가기">
-<img id="original" alt="하루마음 라디오 황동 간판과 벽돌 방송국의 둥근 창문" src="alley.webp" fetchpriority="high">
+<div class="window">
+<img id="newScene" alt="벽돌 방송국 왼쪽 굽은 골목 너머에 불 켜진 작은 창" fetchpriority="high">
+<script>document.getElementById("newScene").src=houseClock.cover(houseClock.resolve(houseClock.read()))</script>
 <canvas id="sky" width="1254" height="1254" aria-hidden="true"></canvas>
 <canvas id="air" width="1254" height="1254" aria-hidden="true"></canvas>
-<span class="bloom"></span></a>
+<span class="bloom"></span><span class="littleLight" aria-hidden="true"></span>
+<a class="doorHouse" data-arrive href="winter/" aria-label="골목 끝 작은 불빛으로 하루마음의 집에 들어가기"></a>
+<a class="doorStudio" href="#radio" aria-label="창문으로 서하의 방송국에 들어가기"></a></div>
+<nav class="places" aria-label="골목에서 들어가기">
+<a data-arrive class="goHouse" href="winter/"><svg aria-hidden="true"><use href="#home"/></svg>하루마음의 집</a>
+<a href="#radio" class="goStudio"><svg aria-hidden="true"><use href="#mic"/></svg>서하의 방송국</a>
+</nav>
 <div id="alleyBar"><div class="timebar">
 <span class="when" id="when"></span>
 <div role="group" aria-label="골목과 방의 시간대 선택" id="periods">
@@ -148,7 +157,7 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <div class="dialog-head"><h2 id="spaceTitle">공간과 도구</h2><button type="button" id="closeSpaces" aria-label="공간과 도구 닫기" autofocus><svg><use href="#close"/></svg></button></div>
 <nav id="spaceChoices" aria-label="서비스 바로가기">
 <a href="/app/"><img alt="" width="32" height="32" src="/marks/app/favicon-32.png"><span>감정 마감하기<small>오늘의 감정을 돌아보고 하루를 마무리해요.</small></span></a>
-<a href="/winter/?from=home"><img alt="" width="32" height="32" src="/marks/house/favicon-32.png"><span>하루마음의 집<small>겨울 거실에서 잠시 쉬어 가세요.</small></span></a>
+<a id="roomShortcut" href="/winter/?from=home"><img alt="" width="32" height="32" src="/marks/house/favicon-32.png"><span>하루마음의 집<small>겨울 거실에서 잠시 쉬어 가세요.</small></span></a>
 <a href="https://sudoku.harumind.kr/" target="_blank" rel="noopener"><img alt="" width="32" height="32" src="/marks/sudoku/favicon-32.png"><span>스도쿠<small>숫자 퍼즐을 한 칸씩 풀어 보세요.</small></span></a>
 <a href="https://timer.harumind.kr/" target="_blank" rel="noopener"><img alt="" width="32" height="32" src="/marks/timer/favicon-32.png"><span>타이머<small>집중할 시간과 쉴 시간을 정해 보세요.</small></span></a>
 </nav>
@@ -166,9 +175,25 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
  <p class="note">문장을 누르면 그 대목부터 들을 수 있어요.</p>
 </dialog>
 <div id="pass" aria-hidden="true"><canvas width="1254" height="1254"></canvas></div>
+<dialog id="journey" aria-label="집으로 가는 길">
+<div id="inside"></div>
+<div id="cinema">
+<canvas id="veil" width="18" height="18" aria-hidden="true"></canvas>
+<div class="screen">
+<div class="strip above"><span>집으로 가는 길</span><button id="exitPath" aria-label="골목으로 돌아가기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<video id="film" width="960" height="960" playsinline preload="none" aria-label="불 켜진 창을 따라 겨울 거실까지 이어지는 골목"></video>
+<div class="strip below">
+<button id="hold"><svg viewBox="0 0 24 24"><path id="holdInk" d="M8 5v14M16 5v14"/></svg><span>잠시 멈춤</span></button>
+<button id="volume" aria-label="환경음 끄기" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="soundInk" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button id="skipFilm">바로 들어가기</button></div>
+<div id="note" role="status" hidden></div>
+</div>
+</div></dialog>
 <script src="lines.js"></script>
 <script src="paths.js"></script>
 <script src="move.js"></script>
 <script src="nav.js"></script>
-<script src="home.js"></script>
+<script src="house/dec/home.js"></script>
+<script src="house/dec/sound.js"></script>
+<script src="house/dec/path.js"></script>
 </body></html>

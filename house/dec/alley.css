@@ -1,0 +1,56 @@
+#newScene{position:absolute;inset:0;display:block;width:100%;pointer-events:none}
+.doorStudio,.doorHouse,.littleLight{position:absolute;inset:0}
+.doorStudio{left:36%;z-index:1}
+.doorHouse{z-index:2;right:64%;top:35%}
+.window a:focus-visible{outline:2px solid #fff1b4;outline-offset:-5px}
+.littleLight{pointer-events:none;background:radial-gradient(ellipse 6% 5% at 23.65% 61.25%,#ffcd6cad,transparent 100%);opacity:.24;mix-blend-mode:screen;transition:opacity .75s}
+.art:has(.doorHouse:is(:hover,:focus-visible),.goHouse:is(:hover,:focus-visible)) .littleLight{opacity:.88}
+.art:has(.doorHouse:hover) .bloom{opacity:.02}
+.art:has(.doorStudio:is(:hover,:focus-visible),.goStudio:is(:hover,:focus-visible)) .bloom{opacity:.45}
+.art:has(.doorHouse:is(:hover,:focus-visible)) .goHouse,.art:has(.doorStudio:is(:hover,:focus-visible)) .goStudio{color:var(--gold);text-decoration:underline;text-decoration-color:#ab8761;text-underline-offset:6px}
+/* Keep the broad touch targets. Only precise, hovering pointers use the windows. */
+@media (hover:hover) and (pointer:fine){
+ .window,.window a{cursor:default}
+ .doorHouse{inset:52.25% auto auto 14.65%;width:18%;height:18%;border-radius:50%}
+ .doorStudio{inset:51% auto auto 58%;width:35%;height:29%;border-radius:44% 44% 18% 18%}
+ .window .bloom{opacity:.02;background:radial-gradient(ellipse 22% 19% at 75.5% 65%,#ffce80a8,transparent 94%);transition:opacity .72s ease}
+ .art:has(.doorStudio:is(:hover,:focus-visible),.goStudio:is(:hover,:focus-visible)) .bloom{opacity:.42}
+ .littleLight{background:radial-gradient(ellipse 7.5% 7% at 23.65% 61.25%,#ffe8acbe,#ffb95e60 39%,transparent 100%);transition:opacity .65s ease}
+ .art:has(.doorHouse:is(:hover,:focus-visible),.goHouse:is(:hover,:focus-visible)) .littleLight{opacity:.96}
+}
+.places{display:flex;align-items:center;justify-content:space-between;margin-top:6px;border-bottom:1px solid #c5bba99e}
+.places a{display:inline-flex;align-items:center;min-height:44px;gap:8px;font:clamp(.94rem,1.14vw,1.1rem) var(--serif)}
+.places svg{color:var(--gold);width:1.12em;height:1.12em}
+#alleyBar .timebar{padding-top:3px}
+@media(min-width:761px){
+.art{margin-bottom:-45px}
+#landing{padding-bottom:max(47px,4.55svh)}
+}
+#journey .strip button,#journey .above span{color:#fff4e4}
+#journey .strip button:hover{color:#ffdb94}
+#journey .screen{flex:none}
+#journey #veil{max-width:none}
+#journey #film{position:relative}
+#journey[open]{background:#261d22}
+@media(max-width:760px){
+  .places{margin-top:2px}.places a{font-size:15px}
+  #landing{gap:clamp(14px,2.4svh,28px);padding:clamp(18px,2.7svh,34px) 0 7px}
+  .colophon{grid-template-columns:1fr auto;row-gap:0;padding:4px 0 8px}
+  .colophon [data-privacy]{min-height:36px}
+  #alleyBar .timebar{padding-top:0}
+  .colophon small{font-size:11px}
+  #alleyBar #periods{gap:clamp(6px,2.4vw,14px)}
+}
+@media(max-width:375px) and (max-height:790px){
+  header{min-height:64px;height:64px}
+  #landing{padding:12px 0 5px;gap:12px}
+  .places{margin:0}
+  .colophon{padding:2px 0 3px}
+  #alleyBar .when{font-size:14px}
+}
+@media(max-width:350px){.places a{font-size:14px}}
+@media(max-height:670px) and (min-width:761px){.art{min-width:305px}}
+@media(max-width:760px) and (min-height:763px) and (max-width:375px){
+}
+#cinema{display:flex;align-items:center;justify-content:center}
+#cinema .screen{min-height:0;min-width:0}
