@@ -47,14 +47,31 @@ function placeObjects(ctx){
  ctx.shadowColor='#1f0e03c9';ctx.shadowBlur=9;ctx.shadowOffsetY=4;
  ctx.fillStyle='#613214';ctx.fill(body);ctx.shadowColor='transparent';ctx.clip(body);ctx.drawImage(propsArt,1486,424,288,225,0,0,288,225);ctx.restore()
 }
+const toolSheet=$('toolSheet');
+const tools={
+ puzzle:{place:'창가의 퍼즐북',title:'스도쿠',text:'한 칸씩 천천히 채워 볼까요?',url:'https://sudoku.harumind.kr/'},
+ tick:{place:'책장의 탁상시계',title:'타이머',text:'얼마 동안 집중해 볼까요?',url:'https://timer.harumind.kr/'}
+};
 let propTap=null;
-for(const link of document.querySelectorAll('.prop')){
- link.addEventListener('click',e=>{
-   if(e.detail!==0 && propTap!==link)e.preventDefault();
+for(const prop of document.querySelectorAll('.prop')){
+ prop.addEventListener('click',e=>{
+   const tapped=e.detail===0||propTap===prop;
    propTap=null;
+   if(!tapped||toolSheet.open||!ready)return;
+   stop();clearTimeout(hideTimer);
+   const tool=tools[prop.id];
+   toolSheet.dataset.tool=prop.id;
+   $('toolPlace').textContent='거실　/　'+tool.place;
+   $('toolTitle').textContent=tool.title;
+   $('toolText').textContent=tool.text+' 새 탭에서 열립니다.';
+   $('visit').href=tool.url;
+   $('visit').setAttribute('aria-label','도구 열기 · '+tool.title+' (새 탭)');
+   toolSheet.showModal();
  });
- link.addEventListener('dragstart',e=>e.preventDefault());
 }
+$('stay').onclick=$('visit').onclick=()=>toolSheet.close();
+toolSheet.addEventListener('close',()=>reveal());
+toolSheet.addEventListener('click',e=>{if(e.target===toolSheet)toolSheet.close()});
 window.addEventListener('pagehide',()=>$('broadcast').pause());
 
 // Build one stationary panorama; the viewport moves across this single canvas.
@@ -208,7 +225,7 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEven
 room.addEventListener('focusin',()=>reveal());
 room.addEventListener('focusout',()=>idle());
 window.addEventListener('keydown',e=>{
- if(!$('timePanel').hidden||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(toolSheet.open||!$('timePanel').hidden||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
  if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();tour(['ArrowRight','End'].includes(e.key)?1:0)}
  if(e.key==='Escape')reveal()
 });

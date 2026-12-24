@@ -11,8 +11,8 @@ body:before{content:'';position:fixed;inset:-15%;background:center / cover var(-
 #card{background:#2e1f1a;color:#fff1dc;max-width:370px;border:1px solid #efc78650;border-radius:18px;overflow:auto}
 #card .detailCrop{max-height:33dvh;aspect-ratio:1.55;max-width:none;border-radius:0}
 #card .detailCrop img{right:0;top:auto;height:156%;bottom:-9%}
-#card small,#card p,#close{color:#e8d5bf}
-#card .copy{padding:16px 20px 6px}#card h2{font-size:23px}
+#card small,#card p{color:#e8d5bf}
+#card .copy{padding:16px 20px 21px}#card h2{font-size:23px}
 #card #options>*{border:1px solid #ffdfbd45;color:#ffe7c7;background:#ffffff09;border-radius:22px}
 #card #options #rest{background:#ffe2b1;color:#3a2921}
 #out,#into{color:#fff1d9}

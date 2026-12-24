@@ -107,12 +107,12 @@ function visit(next,walk=true){
  hold.disabled=vol.disabled=skip.disabled=false;
  ctx.clearRect(0,0,18,18);veil.style.backgroundImage='url('+cover+')';film.poster=cover;
  frame=document.createElement('iframe');frame.allowFullscreen=true;frame.inert=true;frame.title=room()?'하루마음의 집 · 겨울 거실':'하루마음의 집 · 겨울 마당';
- frame.src=base+path+'?time='+mode+'&arrival='+period;holder.replaceChildren(frame);
+ frame.src=base+path+'?v=6&time='+mode+'&arrival='+period;holder.replaceChildren(frame);
  msg();muteView();exit.focus({preventScroll:true});
  if(!walk||reduce.matches){finish();return}
  film.onended=()=>{if(rev===token)finish(true)};
  film.onerror=()=>{if(rev===token)finish()};
- film.src=base+period+(room()?'-b.mp4':'-a.mp4');play()
+ film.src=base+period+(room()?'-b.mp4':'-a.mp4?v=6');play()
 }
 function enter(e){
  e.preventDefault();if(space)return;

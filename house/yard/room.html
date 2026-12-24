@@ -6,7 +6,7 @@
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 
 <link rel="icon" href="/marks/house/favicon-32.png"><title>겨울 거실 | 하루마음의 집 BETA</title>
-<link as="image" href="../dec/winter/window.webp" rel="preload"/>
+<link as="image" href="winter-window.webp" rel="preload"/>
 <link as="image" href="../dec/winter/radio.webp" rel="preload"/>
 <link href="../dec/winter/room.css?v=11" rel="stylesheet"/>
 
@@ -31,12 +31,12 @@
 
 
 
-<meta content="noindex,nofollow" name="robots"/><meta content="no-referrer" name="referrer"/><link rel="stylesheet" href="rooms.css"></head>
+<meta content="noindex,nofollow" name="robots"/><meta content="no-referrer" name="referrer"/><link rel="stylesheet" href="rooms.css?v=6"></head>
 <body>
 <div aria-hidden="true" class="ambience"><div></div><div id="dayAir"></div><div id="horizon"></div><div id="tint"></div></div>
 <main aria-label="하루마음 겨울 거실" id="room">
 <div aria-describedby="guide" aria-label="안락의자에서 바라본 겨울 거실, 시간에 따라 창밖 골목과 거실의 빛이 바뀝니다" id="view" role="group">
-<img alt="눈 덮인 골목의 노을과 차 한 잔" draggable="false" fetchpriority="high" hidden="" id="still" src="../dec/winter/window.webp"/>
+<img alt="눈 덮인 골목의 노을과 차 한 잔" draggable="false" fetchpriority="high" hidden="" id="still" src="winter-window.webp"/>
 <div id="panorama">
 <canvas aria-hidden="true" height="2105" id="scene" width="1850"></canvas>
 <canvas aria-hidden="true" height="2105" id="dusk" width="1850"></canvas>
@@ -48,8 +48,8 @@
 <canvas aria-hidden="true" height="1214" id="evening" width="820"></canvas>
 <canvas height="1215" id="snow" width="822"></canvas>
 <canvas height="144" id="steam" width="112"></canvas>
-<a class="prop" id="puzzle" aria-label="창가 퍼즐북 · 스도쿠 열기 (새 탭)" href="https://sudoku.harumind.kr/" target="_blank" rel="noopener noreferrer" draggable="false"></a>
-<a class="prop" id="tick" aria-label="탁상시계 · 타이머 열기 (새 탭)" href="https://timer.harumind.kr/" target="_blank" rel="noopener noreferrer" draggable="false"></a>
+<button class="prop" id="puzzle" aria-label="창가 퍼즐북 · 스도쿠" aria-haspopup="dialog" aria-controls="toolSheet" type="button"></button>
+<button class="prop" id="tick" aria-label="탁상시계 · 타이머" aria-haspopup="dialog" aria-controls="toolSheet" type="button"></button>
 <button aria-label="스탠드 전원" aria-pressed="true" disabled="" id="shade" type="button"></button>
 <button aria-label="라디오 켜기" disabled="" id="receiver" type="button">
 <span aria-hidden="true" class="dial"></span>
@@ -102,11 +102,23 @@
 </div>
 <div hidden="" id="status" role="status">장면을 불러오지 못했어요. <button id="retry">다시 시도</button></div>
 </main>
+<dialog id="toolSheet" aria-labelledby="toolTitle" aria-describedby="toolText">
+ <div class="detail" aria-hidden="true"></div>
+ <div class="copy">
+  <small id="toolPlace"></small>
+  <h2 id="toolTitle"></h2>
+  <p id="toolText"></p>
+  <div class="options">
+   <button type="button" id="stay" autofocus>거실에 머물기</button>
+   <a id="visit" target="_blank" rel="noopener noreferrer">도구 열기</a>
+  </div>
+ </div>
+</dialog>
 <script src="../dec/time.js"></script>
 <script src="../dec/winter/winter.js?v=8"></script>
 <script src="../dec/winter/radio.js?v=8"></script>
 <script src="../dec/winter/lamp.js?v=8"></script>
 <script src="../dec/winter/daylight.js?v=8"></script>
-<script src="../dec/winter/evening.js?v=8"></script>
-<script src="room.js"></script>
+<script src="evening.js?v=6"></script>
+<script src="room.js?v=6"></script>
 </body></html>

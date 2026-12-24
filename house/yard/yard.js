@@ -153,7 +153,7 @@ $('seat').onclick=()=>{
  $('why').textContent='이대로 쉬어도 좋고, 오늘 마음에 남은 감정을 돌아봐도 좋습니다.';
  dialog.showModal()
 };
-$('rest').onclick=$('close').onclick=()=>dialog.close();
+$('rest').onclick=()=>dialog.close();
 $('endDay').onclick=()=>dialog.close();
 $('lSide').onclick=()=>{panels('');choose(0)};
 $('rSide').onclick=()=>{panels('');choose(limit)};

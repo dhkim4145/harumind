@@ -1,7 +1,7 @@
 #room a,#room button{cursor:default}
 .prop{position:absolute;pointer-events:auto;touch-action:none;outline-offset:4px;border-radius:24px;}
 .prop[hidden]{display:none}
-#puzzle{left:28px;top:1471px;width:398px;height:180px;--x:23%;--y:37%;--tilt:-28deg}
+#puzzle{left:28px;top:1471px;width:398px;height:180px;--x:69%;--y:24%;--tilt:10deg}
 #tick{left:1632px;top:1080px;width:169px;height:180px;--x:70%;--y:31%;--tilt:38deg}
 .prop:before,.prop:after{position:absolute;content:'';left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--tilt));pointer-events:none;background:radial-gradient(ellipse closest-side,#fff6d6,#ffcd76aa 17%,#ffba5030 54%,transparent);width:96px;height:64px;opacity:.7;transition:opacity .42s}
 .prop:after{background:linear-gradient(90deg,transparent,#ffe59e 25%,#fff8de 50%,#fff3be 75%,transparent);height:4px;width:54px;box-shadow:0 0 10px #ffda8988}
@@ -16,5 +16,25 @@
  #room.byWindow #dimmer:not([hidden])~#listening:not([hidden]){top:calc(env(safe-area-inset-top) + 139px)}
 }
 #room.byWindow .dock{background:linear-gradient(transparent 32%,#190e0d72)}
-#room.byWindow #puzzle:before,#room.byWindow #puzzle:after{--x:16%;--y:43%}
 #room .prop:focus-visible{outline-offset:-5px}
+.ambience>div:first-child{background-image:url(winter-window.webp)}
+#puzzle:before{width:91px;height:91px;opacity:.94;background:radial-gradient(closest-side,#fffcdc 3%,#fff3ac 13%,#efa436bd 23%,#8c4a1888 39%,#7d410e30 60%,transparent)}
+#puzzle:after{width:49px;height:54px;background:#fffef1;opacity:1;clip-path:polygon(50% 0,59% 35%,66% 42%,100% 50%,66% 58%,59% 65%,50% 100%,41% 65%,34% 58%,0 50%,34% 42%,41% 35%);box-shadow:none}
+@keyframes pageLight{0%,10%{scale:.75;opacity:.75}38%{scale:1.36;opacity:1}100%{scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ #room.ready.byWindow:not(:has(#motion[aria-label$="움직이기"])) #puzzle:not([hidden]):after{transform-origin:0 0;animation:pageLight 2.45s ease-in-out both}
+}
+#toolSheet{color:#fff1dc;width:min(370px,92vw);max-height:92dvh;margin:auto;padding:0;border:1px solid #efc78650;border-radius:18px;background:#2e1f1a;box-shadow:0 20px 100px #27170860;word-break:keep-all;letter-spacing:-.025em}
+#toolSheet::backdrop{background:#211d1ad1}
+#toolSheet .detail{height:min(209px,30dvh,54vw);background:url(props.webp) no-repeat 0 93% / 200% auto}
+#toolSheet[data-tool=tick] .detail{background-size:322% auto;background-position:100% 60%}
+#toolSheet .copy{padding:16px 20px 21px}
+#toolSheet small,#toolSheet p{color:#e8d5bf}
+#toolSheet h2{font:400 23px/1.45 'Noto Serif KR', 'Batang',serif;letter-spacing:-.045em;margin:4px 0 8px}
+#toolSheet p{font-size:15px;line-height:1.7;margin:0}
+#toolSheet .options{display:flex;gap:8px;margin-top:16px}
+#toolSheet .options>*{display:grid;place-items:center;flex:1;border-radius:26px;background:#ffffff09;border:1px solid #ffdfbd45;color:#ffe7c7;font:inherit;font-size:15px;min-height:48px;cursor:default;text-decoration:none}
+#toolSheet #stay{background:#ffe2b1;color:#3a2921}
+#toolSheet .options>*:focus-visible{outline:3px solid #af743a;outline-offset:2px}
+#toolSheet #visit:hover{background:#ffffff19}
+@media(max-height:440px){#toolSheet .detail{display:none}}
