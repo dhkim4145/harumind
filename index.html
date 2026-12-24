@@ -54,7 +54,9 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://harumind.kr/#brand", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "logo": "https://harumind.kr/marks/home/brand-512.png", "sameAs": ["https://www.youtube.com/@harumindlab", "https://blog.naver.com/harumindlab", "https://www.instagram.com/harumindlab/"], "description": "일상의 작은 순간을 이야기와 음악, 디지털 공간으로 만드는 한국의 창작 브랜드입니다."}, {"@type": "WebSite", "@id": "https://harumind.kr/#website", "name": "하루마음", "alternateName": "HARUMIND", "url": "https://harumind.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://harumind.kr/#brand"}}, {"@type": "WebPage", "@id": "https://harumind.kr/#page", "url": "https://harumind.kr/", "inLanguage": "ko-KR", "name": "하루마음 | HARUMIND 공식 홈페이지", "description": "하루마음은 일상의 작은 순간을 이야기와 음악, 디지털 공간으로 만드는 한국의 창작 브랜드입니다. 서하의 라디오를 듣고, 여섯 감정의 방과 겨울 거실을 만나 보세요.", "isPartOf": {"@id": "https://harumind.kr/#website"}, "publisher": {"@id": "https://harumind.kr/#brand"}, "hasPart": {"@id": "https://harumind.kr/#radio"}}, {"@type": "RadioEpisode", "@id": "https://harumind.kr/#radio", "url": "https://harumind.kr/#radio", "name": "세탁소 지나서 왼쪽", "episodeNumber": 3, "inLanguage": "ko-KR", "partOfSeries": {"@type": "RadioSeries", "name": "하루마음 라디오"}, "associatedMedia": {"@type": "AudioObject", "contentUrl": "https://harumind.kr/winter/seoha-ep03.mp3", "encodingFormat": "audio/mpeg", "duration": "PT5M55S"}}]}</script>
 <link rel="stylesheet" href="house/dec/path.css">
 <link rel="stylesheet" href="house/dec/alley.css">
-<link rel="stylesheet" href="house/arrival/path.css"></head>
+<link rel="stylesheet" href="house/arrival/path.css">
+<link rel="stylesheet" href="/radio/booth.css?v=1">
+</head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
 <symbol id="mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M4.7 10.5a7.3 7.3 0 0 0 14.6 0M12 18v4M8 22h8M8 7h2M8 10h2M14 7h2M14 10h2"/></symbol>
@@ -123,6 +125,7 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <div class="props">
 <button id="lampSwitch" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 13 8 4h8l3 9ZM12 13v7m-5 0h10m-1-7v3"/></svg>스탠드</button>
 <button id="read"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4z M8 8h8m-8 4h8m-8 4h4"/></svg>원고 읽기</button>
+<button id="watchRadio" type="button" aria-haspopup="dialog" aria-controls="broadcasts" aria-label="하루마음 라디오 유튜브 영상 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><span>영상 보기</span></button>
 </div></div>
 <section class="player" aria-label="하루마음 라디오">
 <p class="kicker"><svg><use href="#mic"/></svg>서하의 방송국</p>
@@ -147,6 +150,20 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <footer id="radioFoot" hidden><span class="broadcast"><i></i><span id="status" role="status">방송 듣기</span></span>
 <div><button id="revisit">입장 장면 다시 보기</button><button type="button" data-channels aria-haspopup="dialog" aria-controls="channelMenu">공식 채널</button></div></footer>
 </div>
+<dialog id="broadcasts" aria-labelledby="watchTitle">
+  <div class="dialog-head">
+    <div><small>서하의 방송국　 /　 YouTube</small><h2 id="watchTitle" tabindex="-1">하루마음 라디오</h2></div>
+    <button type="button" id="closeBroadcasts" aria-label="영상 닫고 방송국으로 돌아가기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div id="radioList"></div>
+  <p id="watchNote" role="status">한 편을 고르면 라디오가 잠시 멈추고 이곳에서 YouTube 플레이어가 열립니다.</p>
+  <div id="watchFrame"></div>
+  <div id="watchActions" hidden>
+    <button type="button" id="backToList"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>방송 목록</button>
+    <a id="watchOutside" target="_blank" rel="noopener noreferrer">YouTube에서 보기<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  </div>
+</dialog>
+<template id="pickBroadcast"><svg aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><path d="m11 9 8 5-8 5z" fill="currentColor" stroke="none"/></svg></template>
 <dialog id="channelMenu" aria-labelledby="menuTitle">
 <div class="dialog-head"><h2 id="menuTitle">공식 채널</h2><button id="closeDialog" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
 <a href="https://www.youtube.com/@harumindlab" target="_blank" rel="noopener"><span>하루마음 라디오</span>YouTube</a>
@@ -165,7 +182,7 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <dialog id="privacy" aria-labelledby="privacyTitle">
 <div class="dialog-head"><h2 id="privacyTitle">개인정보 안내</h2><button type="button" aria-label="개인정보 안내 닫기" autofocus><svg><use href="#close"/></svg></button></div>
 <p>골목에서 선택한 시간대는 현재 탭에, 겨울 거실의 조명과 시선 방향은 이 브라우저에 남습니다. 감정 선택과 완료 기록은 저장하지 않습니다.</p>
-<p>서비스 개선을 위해 Google Analytics로 방문 통계를 확인합니다. 공식 채널은 해당 플랫폼에서 열립니다.</p>
+<p>서비스 개선을 위해 Google Analytics로 방문 통계를 확인합니다. 공식 채널은 해당 플랫폼에서 열립니다. 방송국에서 영상을 선택하면 YouTube 플레이어가 로드되며 Google의 개인정보처리방침이 적용됩니다.</p>
 <a href="/privacy.html">개인정보처리방침 보기</a></dialog>
 <dialog id="script" aria-labelledby="scriptTitle">
  <div class="dialog-head"><div><small>하루마음 라디오 &nbsp; / &nbsp; EP.03</small><h2 id="scriptTitle">세탁소 지나서 왼쪽</h2></div>
@@ -225,4 +242,5 @@ const wideScreen=matchMedia('(min-width: 600px) and (min-aspect-ratio: 7/10) and
  document.body.append(route);
 })();
 </script>
+<script src="/radio/booth.js?v=1"></script>
 </body></html>

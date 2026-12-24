@@ -1,0 +1,42 @@
+/* The studio illustration and the local audio transport stay in place. */
+#station .props #watchRadio{color:var(--gold);white-space:nowrap}
+#watchRadio svg{width:1.35em}
+#watchRadio:hover span{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){
+  #station .props{justify-content:space-between;gap:6px}
+  #station .props button{min-height:44px;gap:5px;white-space:nowrap}
+}
+@media(max-width:355px){#station .props button{font-size:.81rem}}
+#broadcasts{
+  --pad:clamp(16px,3vw,32px);
+  padding:0;width:min(92vw,520px);max-height:92dvh;
+  border:1px solid var(--hair);border-radius:16px;
+  background:var(--paper);color:var(--ink);
+  box-shadow:0 20px 80px #0e090b66;overscroll-behavior:contain;
+}
+#broadcasts::backdrop{background:rgba(13,9,14,.56);backdrop-filter:blur(4px)}
+body:has(#broadcasts[open]){overflow:hidden}
+#broadcasts .dialog-head{padding:18px var(--pad) 14px;gap:10px;margin:0}
+#broadcasts .dialog-head small{color:var(--gold);font-size:.83rem;line-height:1.6}
+#broadcasts h2{font-size:clamp(1.2rem,4.8vw,1.6rem);line-height:1.5;letter-spacing:-.035em;margin-top:3px}
+#broadcasts button{min-height:44px}
+#broadcasts .dialog-head button{flex:none}
+#broadcasts button:focus-visible,#broadcasts a:focus-visible{outline-offset:-2px}
+#radioList{margin:0 var(--pad);border-bottom:1px solid var(--hair)}
+#radioList button{display:flex;width:100%;align-items:center;gap:14px;padding:17px 3px;text-align:left;border-top:1px solid var(--hair)}
+#radioList button span{display:block;font-family:var(--serif);font-size:1.09rem;line-height:1.55;letter-spacing:-.035em}
+#radioList small{display:block;font: .8rem/1.65 var(--sans);color:var(--gold);letter-spacing:.015em}
+#radioList svg{margin-left:auto;width:26px;height:26px;color:var(--gold);stroke-width:1.1}
+#broadcasts p{font-size:.86rem;line-height:1.65;color:var(--dim);margin:16px var(--pad) 20px}
+#broadcasts.watching{width:min(94vw,800px,max(360px,calc((100dvh - 165px)*16/9)))}
+#watchFrame iframe{display:block;width:100%;border:0;aspect-ratio:16/9;min-height:200px;background:black}
+#watchActions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px var(--pad) 9px;font-size:.88rem}
+#watchActions a,#watchActions button{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--gold);font-size:inherit;border:none;padding:0}
+#watchActions a{color:var(--dim)}
+#watchActions svg{width:1.1em;height:1.1em}
+@media(max-height:480px){
+  #broadcasts.watching{max-height:98dvh}
+  #broadcasts.watching .dialog-head{padding-block:0}
+  #broadcasts.watching .dialog-head small{display:none}
+  #watchActions{padding-block:0}
+}
