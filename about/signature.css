@@ -1,0 +1,15 @@
+/* 본문의 마지막 문장과 귀환 링크 사이에 서명 자리를 미리 확보한다. */
+.closing { padding:clamp(66px,7.1vw,126px) 0 clamp(60px,6.6vw,115px); }
+#signature {
+  display:block; position:relative; width:clamp(145px,13.4vw,206px);
+  margin:clamp(29px,2.6vw,46px) auto 0; aspect-ratio:428 / 160;
+  min-height:44px; color:var(--ink); opacity:1;
+}
+#signature:disabled {cursor:default}
+#signature svg {display:block; width:100%;height:auto;overflow:visible;stroke:none; fill:none}
+#signature:focus-visible {outline-offset:10px}
+.closing .under {margin:clamp(40px,3.65vw,64px) auto 0}
+@media(max-width:760px){
+ #signature{width:clamp(124px,34vw,148px);margin-top:25px}
+ .closing .under{margin-top:34px}
+}
