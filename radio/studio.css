@@ -1,0 +1,169 @@
+#station{display:grid;grid-template-columns:34% 61%;grid-template-areas:"view player" "list player";column-gap:5%;row-gap:1.1rem;align-content:center;align-items:start;padding:clamp(24px,5svh,80px) 0}
+#station .view{grid-area:view;width:100%;min-width:0}
+#station .player{grid-area:player;width:100%;min-width:0;padding:0;display:block}
+#station .kicker{line-height:1.5;gap:.55em}
+#showTag{margin-left:.5em;border-left:1px solid var(--hair);padding-left:1.1em;font:400 .85rem/1 var(--sans);color:var(--dim);letter-spacing:.045em}
+#station #localTag{display:none}
+#station #lines{min-height:4em;margin-top:1rem}
+#station .rail{margin:1.2rem 0 .75rem}
+#station .roomTools,#station .videoBar,#lampSwitch,.videoBar>*{display:flex;align-items:center}
+#station .roomTools{justify-content:space-between;font-size:.88rem;gap:3px}
+#studioBar{flex:1;min-width:0}
+#studioBar .timebar{padding:0}
+#studioBar #periods{gap:clamp(5px,.85vw,19px);margin-right:auto}
+#studioBar .when{display:none}
+#station #lampSwitch,.videoBar>*{min-height:44px;gap:.42em;color:var(--dim);white-space:nowrap}
+#station #lampSwitch[aria-pressed=true],#station #lampSwitch:hover,.videoBar button:hover,.videoBar a:hover{color:var(--gold)}
+#onAirList{grid-area:list;min-width:0;align-self:start}
+#onAirList h3{color:var(--gold);font:400 .96rem/1.5 var(--sans);display:flex;gap:.55rem;align-items:center;margin:0 0 .7rem;letter-spacing:.01em}
+#showCount{margin-left:auto;color:var(--dim);font-size:.84rem}
+#onAirList h3 svg{width:1.25em;height:1.25em}
+#shows{border-top:1px solid var(--hair);max-height:16.5rem;overflow:auto;scrollbar-color:var(--hair) transparent}
+#shows button{display:grid;grid-template-columns:clamp(7.2rem,8.6vw,9rem) 1fr 21px;gap:.45rem;width:100%;align-items:center;padding:13px 1px;min-height:52px;text-align:left;border-bottom:1px solid var(--hair);line-height:1.55;font-size:1rem;letter-spacing:-.022em}
+#shows small{font:400 .86rem/1.4 var(--sans);color:var(--dim)}
+#shows svg{height:20px;width:20px;color:var(--gold);justify-self:end}
+#shows button[aria-pressed=true],#shows button[aria-pressed=true] small{color:var(--gold)}
+#shows button[aria-pressed=true] svg{fill:currentColor;stroke:none}
+#shows button:focus-visible{outline-offset:-2px}
+#empty{margin-top:.9rem;font-size:1rem;color:var(--dim)}
+#empty button{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.videoMode .player>:is(#episode,#lines,.rail,.controls,#error){display:none}
+#station #episode,#videoTitle{font:400 clamp(1.75rem,3.02vw,3.25rem)/1.38 var(--serif);margin:.35em 0 .65em;letter-spacing:-.045em;outline:none}
+#filmHolder iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;background:#090807}
+#station .videoBar{gap:clamp(15px,1.8vw,36px);margin:.48em 0 0;color:var(--dim);font-size:.94rem;min-height:44px}
+#externalVideo{margin-left:auto;font-size:.9em}
+#externalVideo svg{width:1em}
+#station :is(#showVideo,#returnAudio){color:var(--gold)}
+@media(min-width:761px) and (max-width:1110px){
+ #station{grid-template-columns:37% 59%;column-gap:4%}
+ #shows button{grid-template-columns:1fr 24px;gap:.12rem;padding:8px 1px}
+ #shows small{grid-column:1;font-size:.8rem}
+ #shows svg{grid-row:1/3;grid-column:2}
+ #station .videoBar{font-size:.86rem}
+ #studioBar #periods{gap:4px}
+ #studioBar #periods button,#station #lampSwitch{font-size:.83rem}
+}
+@media(min-width:761px) and (max-height:820px){
+ .inside header{height:76px}
+ #station{row-gap:10px;padding:20px 0}
+ #station #episode,#videoTitle{font-size:clamp(1.75rem,2.6vw,2.45rem);margin:.25em 0 .45em}
+ #radioFoot{min-height:66px}
+}
+@media(max-width:760px){
+ .inside .sheet{width:min(90%,490px)}
+ .inside header{height:60px}
+ #station{grid-template-columns:100%;grid-template-areas:"view" "player" "list";gap:14px;align-content:start;padding:16px 0 20px}
+ #station .roomTools{font-size:.85rem}
+ #station .kicker{font-size:.97rem}
+ #station #episode,#videoTitle{font-size:1.52rem;margin:.18em 0 .48em}
+ #studioBar #periods{gap:clamp(5px,2.5vw,15px)}
+ #station #lines{min-height:3.1em;margin:.35rem 0 0;line-height:1.4}
+ #station .rail{margin:0 0 .17rem}
+ #station #toggle{width:52px;height:52px}
+ #station .videoBar{font-size:.818rem;gap:.85rem;margin:0;justify-content:space-between}
+ #externalVideo{margin-left:0}
+ #station .videoBar>*{gap:.35rem}
+ #onAirList h3{font-size:.9rem;margin-bottom:.45rem}
+ #shows button{grid-template-columns:6.65rem 1fr 18px;gap:.35rem;padding:10px 0;min-height:46px;font-size:.94rem;letter-spacing:-.035em}
+ #shows small{font-size:.78rem;letter-spacing:-.045em}
+ #shows svg{width:18px}
+ #radioFoot{min-height:60px}
+}
+@media(max-width:760px) and (max-height:830px){
+ #station{padding:10px 0 12px;gap:8px}
+ #station #episode,#videoTitle{font-size:1.4rem;margin:.16em 0 .34em}
+ #radioFoot{min-height:50px}
+}
+@media(max-width:372px){
+ #shows button{grid-template-columns:6.4rem 1fr 17px}
+ #studioBar #periods{gap:5px}
+ #station .videoBar{font-size:.78rem;gap:4px}
+ #station #externalVideo svg{display:none}
+}
+/* Reserve the same column height for radio and video, even with the player closed. */
+@media(min-width:761px){
+ #station{grid-template-rows:min-content min-content}
+ #station .player{container-type:inline-size}
+ #station .player::after{content:"";display:block;pointer-events:none}
+ .inside:not(.videoMode) #station #lines{min-height:max(4em,calc(56.25cqw - 175px));display:flex;align-items:center}
+ #station #onAirList{align-self:center}
+}
+#station .player.loadingShow>:not(.kicker){visibility:hidden}
+.inside .sheet>header{min-height:0}
+@media(max-width:760px){
+ .inside .sheet>header{height:60px}
+}
+@media(min-width:761px){
+ #station #episode,#videoTitle{font-size:clamp(1.4rem,2.12vw,2.05rem);line-height:1.4;margin:.38em 0 .68em}
+ #station .kicker{font-size:clamp(.98rem,1.18vw,1.2rem)}
+ #station{grid-template-rows:auto 1fr;align-content:start;flex:0 0 auto;margin-block:auto;row-gap:clamp(20px,3vh,36px)}
+ #station #onAirList{align-self:start}
+}
+@media(max-width:760px){
+ #station #episode,#videoTitle{font-size:1.25rem;margin:.22em 0 .48em}
+}
+/* The selected episode already appears in the list. Keep a heading for screen readers. */
+#station :is(#episode,#videoTitle){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;padding:0;margin:0;border:0}
+#station .kicker{margin-bottom:clamp(15px,1.5vw,25px)}
+@media(max-width:760px){#station .kicker{margin-bottom:10px}}
+
+#station .videoBar{justify-content:flex-end}
+#station #error:not(:empty){display:block}
+@media(prefers-reduced-motion:no-preference){
+ .playing #shows button[aria-pressed=true] rect{transform-box:fill-box;transform-origin:center;animation:meter 1s ease-in-out infinite alternate}
+ .playing #shows button[aria-pressed=true] rect:nth-child(2){animation-delay:-.52s;animation-duration:.74s}
+ .playing #shows button[aria-pressed=true] rect:last-child{animation-delay:-.3s;animation-duration:.86s}
+ @keyframes meter{from{transform:scaleY(.33)}to{transform:scaleY(1.05)}}
+}
+
+#room #glass{left:77%;top:24%;width:29%;height:33%}
+#room #coffee{left:30%;top:62%;width:10%;height:15%}
+#room #banker{top:43%;height:13.5%}
+#room .object{cursor:default}
+#room .object::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse,#ffdd9e40,transparent 70%);transition:opacity .35s}
+@media(hover:hover){#room .object:hover::after{opacity:1}}
+#room .object:active::after,#room .object.warm::after{opacity:1}
+@media(prefers-reduced-motion:reduce){#room .object::after{transition:none}}
+
+/* Portrait booth: the episode label and external destination share one line. */
+@media(max-width:760px){
+ #station .player{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name link" "film film" "error error";gap:0;align-items:center}
+ #station .player .kicker{grid-area:name;margin:0;min-height:44px;gap:5px;font-size:.93rem;white-space:nowrap}
+ #station #showTag{margin-left:.24em;padding-left:.65em;font-size:.79rem;white-space:normal;line-height:1.38;word-break:keep-all}
+ #station .player .videoBar{grid-area:link;margin:0;justify-content:end}
+ #station #externalVideo{font-size:.82rem;min-width:44px;justify-content:end}
+ #station #cinemaPlayer{grid-area:film}
+ #station #error{grid-area:error}
+ #station{row-gap:0}
+ #onAirList{margin-top:16px}
+ #studioBar #periods{margin:0;gap:0;justify-content:space-between;max-width:245px;flex:1}
+ #studioBar #periods button{min-width:0;flex:1;min-height:44px}
+ #studioBar #periods button[aria-pressed=true]:after{left:22%;right:22%}
+ #station .roomTools{gap:clamp(7px,4vw,22px)}
+ #room .object{min-height:44px;min-width:44px}
+ #room #banker{left:31%;top:min(42%,calc(50% - 23px));width:14%}
+ #room #coffee{left:29%;top:max(64%,calc(50% + 23px))}
+ #room #microphone{left:min(47.4%,calc(55% - 23px));width:13%;top:49%}
+ #room #receiver{left:max(64.5%,calc(55% + 23px));width:14%;top:61%}
+ #room #glass{top:22%;height:31%}
+ #shows button{min-height:44px;padding:9px 1px}
+}
+@media(max-width:760px) and (max-height:830px){
+ .inside .sheet>header{height:54px}
+ #station{padding:10px 0}
+ #onAirList{margin-top:12px}
+ #onAirList h3{margin-bottom:6px}
+}
+@media(max-width:760px) and (max-height:735px){
+ .inside .sheet>header{height:50px}
+ #station{padding-top:8px}
+ #onAirList{margin-top:10px}
+ #onAirList h3{margin-bottom:4px}
+ #onAirList:has(#shows button:nth-child(3)) h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:410px){
+ #externalVideo svg{display:none}
+ #station #externalVideo{font-size:.79rem}
+ #station .player .kicker{font-size:.89rem}
+ #station #showTag{font-size:.75rem;letter-spacing:0}
+}
