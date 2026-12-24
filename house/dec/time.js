@@ -7,7 +7,7 @@ const houseClock = (() => {
     const h=date.getHours();
     return h<6||h>=20?'night':h<11?'morning':h<17?'day':'dusk';
   }
-  const cover=phase=>'house/dec/'+(phase==='dusk'?'poster.jpg':'road-'+phase+'.jpg');
+  const cover=phase=>'house/dec/'+(phase==='dusk'?'poster.png':'road-'+phase+'.png');
   const roomMode=m=>m==='dusk'?'evening':m==='auto'?'live':m;
   const homeMode=m=>m==='evening'?'dusk':m==='live'?'auto':m;
   function read(){
