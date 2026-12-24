@@ -67,7 +67,20 @@ body,body *:not(input),body button,body a,body summary,#view,#view:active,#hud b
 #puzzle{--sx:16.8%;--sy:63%;--angle:-28deg}
 #tick{--sx:75%;--sy:22%;--angle:39deg}
 #radioLink{--sx:54%;--sy:71%;--angle:0deg}
-#hit{--sx:87%;--sy:51%;--angle:0deg}
+/* The brass knob is at (954,391) on the 1983 × 793 panorama.
+   The door target spans 180 artwork pixels and scales with the image. */
+#hit{--sx:90%;--sy:calc(52.174% - 3.05cqw);--angle:-12deg;container-type:inline-size;padding:0}
+#hit .reflex{width:clamp(18px,13cqw,30px)}
+@media(prefers-reduced-motion:no-preference){
+  /* Wait for the yard to be revealed, including when the film is skipped. */
+  body:not(.loading) .scene:not(.frozen) #hit:not(:active):not(:focus-visible) .reflex{
+    animation:knobReflection 10s ease-in-out 1.5s infinite;
+  }
+}
+@keyframes knobReflection{
+  0%,15%,100%{opacity:0}
+  6%{opacity:.72}
+}
 #porch{--sx:48%;--sy:98%;--angle:0deg}
 #lampRoom{--sx:50%;--sy:10%;--angle:0deg}
 #seat,#tick,#puzzle,#radioLink,#porch,#lampRoom,.hit{outline-offset:2px;-webkit-tap-highlight-color:transparent}
