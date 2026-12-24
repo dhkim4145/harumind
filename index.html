@@ -194,5 +194,35 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <script src="move.js"></script>
 <script src="nav.js"></script>
 <script src="house/arrival/home.js"></script>
-<script src="house/arrival/journey.js"></script>
+<script>
+const wideScreen=matchMedia('(min-width: 600px) and (min-aspect-ratio: 7/10) and (hover: hover) and (pointer: fine)');
+(()=>{
+ const route=document.createElement('script');
+ const useWide=wideScreen.matches;
+ route.async=false;
+ const entrance='house/arrival/journey.js';
+ route.src=useWide?'house/wide/journey.js':entrance;
+ const entry='[data-arrive],#roomShortcut';
+ const wait=e=>{
+   const a=e.target.closest(entry);
+   if(!a)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(!queued)queued=a;
+ };
+ let queued;
+ document.addEventListener('click',wait,true);
+ const ready=()=>{
+   document.removeEventListener('click',wait,true);
+   if(queued)queued.click()
+ };
+ route.onload=ready;
+ if(useWide)route.onerror=()=>{
+   const fallback=document.createElement('script');
+   fallback.src=entrance;fallback.onload=fallback.onerror=ready;
+   document.body.append(fallback)
+ };
+ else route.onerror=ready;
+ document.body.append(route);
+})();
+</script>
 </body></html>

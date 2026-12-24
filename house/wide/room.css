@@ -1,0 +1,30 @@
+#view{width:100%;height:100%;cursor:default}
+#panorama{width:1672px;height:941px;isolation:isolate}
+
+.exposure{position:absolute;inset:0;pointer-events:none;opacity:0;isolation:isolate}
+.offView{opacity:var(--dusk,0);transition:opacity .52s ease-in-out}
+.dimming .offView,#room:not(.ready) .offView{transition:none}
+@media(prefers-reduced-motion:reduce){.offView{transition:none}}
+#puzzle,#tick,#receiver,#shade{z-index:4}
+#puzzle{left:121px;top:730px;width:323px;height:115px}
+#tick{left:1433px;top:507px;width:82px;height:80px}
+#shade{left:891px;top:115px;width:254px;height:175px}
+#receiver{left:1260px;top:323px;width:241px;height:140px}
+#receiver[data-state=new]:not(:disabled)::after{font-size:20px;bottom:-53px;padding:7px 18px;border-width:1px;left:42%}
+#tick:before{width:46px;height:34px}#tick:after{width:24px;height:3px}
+#puzzle:before{width:50px;height:31px}#puzzle:after{height:3px;width:23px}
+#room .ui{z-index:3}
+#room #timePanel{z-index:5}
+#room .dock{padding-bottom:max(2.5vh,14px)}
+#room #controls{width:min(36vw,395px);min-width:307px}
+#room .prop:focus-visible{outline-width:3px}
+#snowfall{position:absolute;left:107px;top:51px;width:750px;height:534px;overflow:hidden;z-index:3}
+#snowfall i{position:absolute;background:#fff9ed;border-radius:100%;animation:snowing linear infinite}
+@keyframes snowing{0%{opacity:0;transform:translate(0,0)}22%{opacity:.71}78%{opacity:.35}100%{opacity:0;transform:translate(-29px,535px)}}
+#vapor{position:absolute;top:583px;left:293px;width:33px;height:77px;z-index:3}
+#vapor i{position:absolute;width:11px;height:48px;bottom:0;left:9px;filter:blur(3px);border-left:4px solid #fff1da;border-radius:47%;animation:rise 5s ease-out infinite}
+#vapor i+i{left:16px;animation-delay:-2.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(6px) scale(.45)}35%{opacity:.34}100%{opacity:0;transform:translate(-4px,-37px) scale(1.3) rotate(-10deg)}}
+.frozen #snowfall i,.frozen #vapor i,.frozen .prop:after,.frozen .dial{animation-play-state:paused!important}
+@media(max-height:520px){#room .dock{padding-bottom:8px}#room #controls{transform:scale(.88);transform-origin:50% 100%} .actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){#vapor,#snowfall{display:none}}

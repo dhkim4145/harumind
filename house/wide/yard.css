@@ -1,0 +1,30 @@
+#view,#props,#snow{width:100%;height:100%;box-shadow:none}
+body:before{display:none}
+#wide{display:block}
+#hud #crest{padding:clamp(12px,2.4vh,27px) clamp(20px,2.6vw,64px) 64px}
+#hud #clockBox{top:calc(clamp(12px,2.4vh,27px) + 55px)}
+#dest,.actions{gap:14px}
+#floor{padding-bottom:clamp(20px,4vh,44px);background:linear-gradient(transparent,#241008b5)}
+.bar,.wideMode .bar{left:clamp(18px,2.6vw,64px);right:clamp(18px,2.6vw,64px);padding:0;bottom:clamp(20px,4vh,44px);pointer-events:none;max-width:none;min-height:52px}
+.bar button{pointer-events:auto}
+#place{position:absolute;left:0;bottom:54px;opacity:.85}
+#seat .reflex,#hit .reflex,#porch .reflex{max-width:35px;max-height:35px}
+#hud #controls{width:min(38vw,408px)}
+#card .detailCrop img{height:210%;right:-39%;bottom:-42%}
+@media(max-width:879px){
+ #floor{padding-bottom:65px}
+ .bar,.wideMode .bar{bottom:4px}
+ #place{position:static}
+ #hud #controls{width:min(90vw,354px)}
+ #dest,.actions{gap:4px}
+}
+@media(max-height:520px){
+ #hud #crest{padding:4px 14px 30px}
+ #hud #clockBox{top:55px}
+ #floor{padding-bottom:10px}
+ .bar,.wideMode .bar{bottom:10px}
+ #hud #controls{width:min(44vw,292px)}
+ #place{display:none}
+ #hud #controls button{font-size:13px}
+}
+@media(max-width:610px) and (max-height:520px){#floor{padding-bottom:57px}}
