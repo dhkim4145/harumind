@@ -1,0 +1,23 @@
+html,body{margin:0;inset:0;position:fixed;background:#211619;overflow:hidden;color:#fff3da}
+body{display:grid;place-items:center;isolation:isolate}
+body:before{content:'';position:fixed;inset:-15%;background:center / cover var(--land);filter:blur(50px) brightness(.48);z-index:-1}
+.frame,.frame.wideMode{position:relative;background:none;width:min(100vw,calc(100dvh - 136px),960px);margin:0;display:block}
+.frame .scene,.frame.wideMode .scene{width:100%;height:auto;border-radius:0;box-shadow:0 0 66px #16080845}
+.bar,.wideMode .bar{display:flex;position:absolute;top:100%;left:0;right:0;min-height:54px;padding:0 13px;margin:0;color:#fff2e1;gap:8px}
+.bar button,#audio{color:#fff4dc;min-height:44px}
+#tour{padding:0;color:#ffe0a4}
+#place{font:15px var(--book)}
+#hud #clockBox{z-index:9}
+#card{background:#2e1f1a;color:#fff1dc;max-width:370px;border:1px solid #efc78650;border-radius:18px;overflow:auto}
+#card .detailCrop{max-height:33dvh;aspect-ratio:1.55;max-width:none;border-radius:0}
+#card .detailCrop img{right:0;top:auto;height:156%;bottom:-9%}
+#card small,#card p,#close{color:#e8d5bf}
+#card .copy{padding:16px 20px 6px}#card h2{font-size:23px}
+#card #options>*{border:1px solid #ffdfbd45;color:#ffe7c7;background:#ffffff09;border-radius:22px}
+#card #options #rest{background:#ffe2b1;color:#3a2921}
+#out,#into{color:#fff1d9}
+#seat{min-width:0;height:18%}
+#hit{z-index:2}
+@media(max-height:490px){.frame,.frame.wideMode{width:min(100vw,calc(100dvh - 96px))}.bar{padding:0;min-height:44px}.bar #place{display:none}}
+@media(max-width:365px){#place{font-size:13px}.bar{padding:0 6px}.bar button{font-size:13px}}
+@media(max-height:360px){#crest{padding:0}#card .detailCrop{display:none}#floor{padding:0}}

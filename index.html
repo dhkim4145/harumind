@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<!-- HARUMIND HOME 1.0 · HOUSE 02-D -->
+<!-- HARUMIND HOME 1.0 · HOUSE 3.0 · YARD 01 -->
 <script>
 if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)
     && !location.hash && !location.search && !document.referrer
@@ -157,7 +157,7 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <div class="dialog-head"><h2 id="spaceTitle">공간과 도구</h2><button type="button" id="closeSpaces" aria-label="공간과 도구 닫기" autofocus><svg><use href="#close"/></svg></button></div>
 <nav id="spaceChoices" aria-label="서비스 바로가기">
 <a href="/app/"><img alt="" width="32" height="32" src="/marks/app/favicon-32.png"><span>감정 마감하기<small>오늘의 감정을 돌아보고 하루를 마무리해요.</small></span></a>
-<a id="roomShortcut" href="/winter/?from=home"><img alt="" width="32" height="32" src="/marks/house/favicon-32.png"><span>하루마음의 집<small>겨울 거실에서 잠시 쉬어 가세요.</small></span></a>
+<a id="roomShortcut" href="/winter/?from=home"><img alt="" width="32" height="32" src="/marks/house/favicon-32.png"><span>하루마음의 집<small>마당과 거실에서 잠시 쉬어 가세요.</small></span></a>
 <a href="https://sudoku.harumind.kr/" target="_blank" rel="noopener"><img alt="" width="32" height="32" src="/marks/sudoku/favicon-32.png"><span>스도쿠<small>숫자 퍼즐을 한 칸씩 풀어 보세요.</small></span></a>
 <a href="https://timer.harumind.kr/" target="_blank" rel="noopener"><img alt="" width="32" height="32" src="/marks/timer/favicon-32.png"><span>타이머<small>집중할 시간과 쉴 시간을 정해 보세요.</small></span></a>
 </nav>
@@ -194,6 +194,5 @@ if (location.hostname === 'harumind.kr' && location.protocol === 'https:') {
 <script src="move.js"></script>
 <script src="nav.js"></script>
 <script src="house/dec/home.js"></script>
-<script src="house/dec/sound.js"></script>
-<script src="house/dec/path.js"></script>
+<script src="house/yard/journey.js"></script>
 </body></html>
