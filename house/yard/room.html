@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 
-<link rel="icon" href="/marks/house/favicon-32.png"><title>겨울 거실 | 하루마음의 집 BETA</title>
+<link rel="icon" href="/marks/house/favicon-32.png"><title>거실 라디오 | 하루마음의 집</title>
 <link as="image" href="winter-window.webp" rel="preload"/>
 <link as="image" href="../dec/winter/radio.webp" rel="preload"/>
 <link href="../dec/winter/room.css?v=11" rel="stylesheet"/>
@@ -31,8 +31,8 @@
 
 
 
-<meta content="noindex,nofollow" name="robots"/><meta content="no-referrer" name="referrer"/><link rel="stylesheet" href="rooms.css?v=7"></head>
-<body>
+<meta content="noindex,nofollow" name="robots"/><meta content="strict-origin-when-cross-origin" name="referrer"/><link rel="stylesheet" href="rooms.css?v=7"><link rel="stylesheet" href="../../radio/living.css?v=rr01"></head>
+<body class="yard">
 <div aria-hidden="true" class="ambience"><div></div><div id="dayAir"></div><div id="horizon"></div><div id="tint"></div></div>
 <main aria-label="하루마음 겨울 거실" id="room">
 <div aria-describedby="guide" aria-label="안락의자에서 바라본 겨울 거실, 시간에 따라 창밖 골목과 거실의 빛이 바뀝니다" id="view" role="group">
@@ -51,12 +51,12 @@
 <button class="prop" id="puzzle" aria-label="창가 퍼즐북 · 스도쿠" aria-haspopup="dialog" aria-controls="toolSheet" type="button"></button>
 <button class="prop" id="tick" aria-label="탁상시계 · 타이머" aria-haspopup="dialog" aria-controls="toolSheet" type="button"></button>
 <button aria-label="스탠드 전원" aria-pressed="true" disabled="" id="shade" type="button"></button>
-<button aria-label="라디오 켜기" disabled="" id="receiver" type="button">
+<button aria-label="라디오 켜기" aria-haspopup="dialog" aria-controls="tuner" disabled="" id="receiver" type="button">
 <span aria-hidden="true" class="dial"></span>
 </button>
 </div>
 </div>
-<audio id="broadcast" preload="none" src="/winter/seoha-ep03.mp3"></audio>
+<audio id="broadcast" preload="none" hidden></audio>
 <header class="ui">
 <a aria-label="마당으로" class="return-home" href="/" id="home"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m2.5 11 9.5-8 9.5 8M5 9v11h5v-6h4v6h5V9"></path></svg>마당으로</a>
 <div class="actions">
@@ -84,15 +84,6 @@
 <input aria-label="스탠드 밝기" id="brightness" max="100" min="0" type="range" value="100"/>
 <span id="percent">100%</span>
 </div>
-<div hidden="" id="listening">
-<div class="program">
-<div class="station">서하의 하루마음 라디오 · EP.03</div>
-<div class="episode">세탁소 지나서 왼쪽</div>
-<div class="clock" id="clock"></div>
-</div>
-<button aria-label="방송 일시정지" id="soundKey" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 6v12m8-12v12" id="soundGlyph"></path></svg></button>
-<div class="played"><i id="elapsed"></i></div>
-</div>
 <div aria-live="polite" id="notice" role="status"></div>
 <div aria-label="시선 이동" id="controls" role="group">
 <button aria-label="창가로 시선 이동" id="left"><svg viewbox="0 0 24 24"><rect height="16.5" rx="1.3" width="17" x="3.5" y="3.5"></rect><path d="M12 4v16M4 10.5h16M2 21h20"></path></svg>창가</button>
@@ -116,9 +107,17 @@
 </dialog>
 <script src="../dec/time.js"></script>
 <script src="../dec/winter/winter.js?v=8"></script>
-<script src="../dec/winter/radio.js?v=8"></script>
+<dialog id="tuner" aria-labelledby="tuneTitle">
+   <div class="cap"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="13" rx="2"/><path d="M5 8 18 2m-4 11h5m-5 3h3"/><circle cx="8" cy="14.5" r="3"/></svg>
+   <h1 id="tuneTitle">서하의 방송국</h1>
+   <a id="external" target="_blank" rel="noopener" aria-label="선택한 방송을 YouTube에서 열기" title="YouTube에서 열기" hidden><svg viewBox="0 0 24 24"><rect x="2" y="5.2" width="20" height="13.6" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+   <button id="exitRadio" aria-label="라디오 끄고 거실로 돌아가기" title="라디오 끄기" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+   <div id="screen"></div>
+   <div id="feedback" role="status" hidden></div>
+   <div id="episodes" role="group" aria-label="하루마음 라디오 편성표"></div>
+   </dialog><script src="../../radio/playlist.js?v=rr01"></script><script src="../../radio/living.js?v=rr01"></script>
 <script src="../dec/winter/lamp.js?v=8"></script>
 <script src="../dec/winter/daylight.js?v=8"></script>
 <script src="evening.js?v=6"></script>
-<script src="room.js?v=6"></script>
+<script src="room.js?v=rr01"></script>
 </body></html>

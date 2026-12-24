@@ -72,7 +72,7 @@ for(const prop of document.querySelectorAll('.prop')){
 $('stay').onclick=$('visit').onclick=()=>toolSheet.close();
 toolSheet.addEventListener('close',()=>reveal());
 toolSheet.addEventListener('click',e=>{if(e.target===toolSheet)toolSheet.close()});
-window.addEventListener('pagehide',()=>$('broadcast').pause());
+
 
 // Build one stationary panorama; the viewport moves across this single canvas.
 function compose(){
@@ -171,7 +171,7 @@ function idle(ms=3500){
 }
 function reveal(ms){room.classList.remove('quiet');idle(ms)}
 function tour(p){lamp.close();visited=true;$('guide').hidden=true;reveal();glide(p,840)}
-$('left').onclick=()=>tour(0);$('right').onclick=()=>tour(1);
+$('left').onclick=()=>tour(0);$('right').onclick=()=>position>.97?radio.open():tour(1);
 bar.addEventListener('change',viewpoint.flush);
 bar.addEventListener('pointerdown',()=>{lamp.close();usingRange=true;stop();reveal()});
 bar.addEventListener('input',()=>{stop();visited=true;$('guide').hidden=true;reveal();render(Number(bar.value)/100)});
@@ -225,7 +225,7 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEven
 room.addEventListener('focusin',()=>reveal());
 room.addEventListener('focusout',()=>idle());
 window.addEventListener('keydown',e=>{
- if(toolSheet.open||!$('timePanel').hidden||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
+ if($('tuner').open||toolSheet.open||!$('timePanel').hidden||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
  if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();tour(['ArrowRight','End'].includes(e.key)?1:0)}
  if(e.key==='Escape')reveal()
 });
@@ -255,7 +255,7 @@ room.addEventListener('focusin',()=>reveal(4500));
 
 if(parent!==window){
   document.documentElement.classList.add('waiting');
-  $('home').onclick=e=>{e.preventDefault();$('broadcast').pause();parent.postMessage('goHome',location.origin)};
+  $('home').onclick=e=>{e.preventDefault();if($('tuner').open)radio.close();parent.postMessage('goHome',location.origin)};
   window.addEventListener('message',e=>{
     if(e.source!==parent||e.origin!==location.origin||e.data!=='arrived')return;
     document.documentElement.classList.remove('waiting');
