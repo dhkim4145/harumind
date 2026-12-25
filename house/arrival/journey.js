@@ -157,7 +157,7 @@ function visit(next,walk=true){
    const from=base+period+'-yard.jpg';
    film.style.background='center / cover url('+from+')'
  }else film.style.background='none';
- const src=(room()?'house/yard/':revision)+path+(room()?'?v=sg1&time=':'?v=7&time=')+mode+'&arrival='+period;
+ const src=(room()?'house/yard/':revision)+path+(room()?'?v=sg2&time=':'?v=7&time=')+mode+'&arrival='+period;
  frame.src=src;holder.replaceChildren(frame);
  
  msg();muteView();exit.focus({preventScroll:true});

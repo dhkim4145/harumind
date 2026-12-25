@@ -18,6 +18,9 @@ s.innerHTML=`<style>
 dialog{border:0;color:#fff4df;padding:0;background:#151a29}
 #world{width:100vw;height:100%;max-width:none;max-height:none;overflow:hidden}
 #world>img,canvas,video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:63% 54%;pointer-events:none}
+#world.travel.portrait,#world.travel.portrait::backdrop{background:transparent}
+.portrait.travel>img{opacity:0}
+.portrait.travel.ready>img{opacity:1}
 video{opacity:0;transition:opacity .35s}
 header,footer{position:absolute;left:0;right:0;padding:clamp(20px,4vw,56px);text-shadow:0 1px 10px #101323;background:linear-gradient(#101522a6,transparent);transition:opacity .6s}
 header{top:0;font:clamp(22px,3vw,38px) serif}small{display:block;font:13px system-ui;letter-spacing:.2em;color:#ffe3b8;margin-bottom:8px}
@@ -48,18 +51,30 @@ function play(){m.play().catch(state)}
 m.onpause=m.onplay=state;
 m.ontimeupdate=()=>get('time').textContent=Math.floor(m.currentTime/60)+':'+String(Math.floor(m.currentTime%60)).padStart(2,'0');
 m.onended=()=>{state();if(world.open&&!end.open)end.showModal()};
-function finish(){clearTimeout(guard);v.pause();v.style.opacity=0;world.classList.remove('travel');get('back').disabled=get('snow').disabled=get('play').disabled=false}
+const portrait=()=>!wide&&innerWidth*3<=innerHeight*2;
+function prepare(){
+ if(reduced||!portrait()||navigator.connection?.saveData||world.open)return;
+ v.preload='auto';v.muted=true;v.src=url('portrait.mp4');
+ world.querySelector('img').src=url('yard.webp')
+}
+function finish(){
+ const traveling=world.classList.contains('travel');
+ clearTimeout(guard);v.pause();v.style.opacity=0;world.classList.remove('travel','ready');if(traveling&&world.open&&snow)raf=requestAnimationFrame(draw);get('back').disabled=get('snow').disabled=get('play').disabled=false}
 v.onended=v.onerror=finish;
-v.ontimeupdate=()=>{let p=Math.min(1,Math.max(0,(v.currentTime-1.45)/3.15));p=p*p*(3-2*p);v.style.objectPosition=(23+40*p-4*Math.sin(p*Math.PI*2))+'% '+(68-14*p+5*Math.sin(p*Math.PI))+'%'};
+v.ontimeupdate=()=>{if(world.classList.contains('portrait')){if(v.currentTime>4)world.classList.add('ready');return}let p=Math.min(1,Math.max(0,(v.currentTime-1.45)/3.15));p=p*p*(3-2*p);v.style.objectPosition=(23+40*p-4*Math.sin(p*Math.PI*2))+'% '+(68-14*p+5*Math.sin(p*Math.PI))+'%'};
 function close(){if(!world.open)return;token++;finish();m.pause();cancelAnimationFrame(raf);end.close();world.close();send(false);orb.focus({preventScroll:true})}
 function open(){
  if(world.open||document.querySelector('dialog[open]'))return;
  get('hint').hidden=true;send(true);world.showModal();
  if(!m.src){world.querySelector('img').src=url('yard.webp');m.src=url('b01.mp3')}
- play();state();raf=requestAnimationFrame(draw);
+ play();state();
  if(!reduced){
  let id=++token;world.classList.add('travel');get('back').disabled=get('snow').disabled=get('play').disabled=true;
- v.muted=true;if(!v.src)v.src=url('entry.mp4');v.currentTime=0;guard=setTimeout(finish,10500);
+ const vertical=portrait();
+ world.classList.toggle('portrait',vertical);
+ v.muted=true;v.style.objectPosition=vertical?'63% 54%':'23% 68%';
+ const src=url(vertical?'portrait.mp4':'entry.mp4');
+ if(v.src!==src)v.src=src;else if(v.currentTime)v.currentTime=0;guard=setTimeout(finish,10500);
  v.play().then(()=>{if(id===token&&world.open&&!v.paused)v.style.opacity=1}).catch(()=>{if(id===token)finish()})}
 }
 get('back').onclick=get('leave').onclick=close;
@@ -71,7 +86,7 @@ for(const d of [world,end])for(const type of ['pointerdown','pointerup','pointer
 orb.onpointerdown=e=>e.stopPropagation();orb.onclick=e=>{e.stopPropagation();open()};
 window.addEventListener('pagehide',close);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&world.open){m.pause();finish()}});
-function hint(){try{if(localStorage.getItem('hm-globe-1'))return;localStorage.setItem('hm-globe-1','1')}catch{}
+function hint(){prepare();try{if(localStorage.getItem('hm-globe-1'))return;localStorage.setItem('hm-globe-1','1')}catch{}
  if(!world.open){get('hint').hidden=false;setTimeout(()=>get('hint').hidden=true,3000)}}
 window.addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data==='arrived')hint()});
 if(parent===window)hint()

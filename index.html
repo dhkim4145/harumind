@@ -194,7 +194,7 @@ const wideScreen=matchMedia('(min-width: 600px) and (min-aspect-ratio: 7/10) and
  const route=document.createElement('script');
  const useWide=wideScreen.matches;
  route.async=false;
- const entrance='house/arrival/journey.js?v=sg1';
+ const entrance='house/arrival/journey.js?v=sg2';
  route.src=useWide?'house/wide/journey.js?v=sg1':entrance;
  const entry='[data-arrive],#roomShortcut';
  const wait=e=>{
