@@ -24,7 +24,7 @@ function bindDiscovery(doc){
 }
 let space='',frame=null,entry,ready=false,waiting=false,rev=0,loop,watchdog,prev,quiet=true,bed,volumeButton;
 const room=()=>space==='room';
-let onAir=false;
+let onAir=false,globeOpen=false;
 const broadcast=()=>frame?.contentDocument?.getElementById('broadcast');
 function muteView(){
  film.muted=quiet;
@@ -47,7 +47,7 @@ function mix(){
 }
 function hush(){if(bed){bed.pause();bed=null}}
 function ambient(){
- hush();if(quiet||document.hidden||!screen.hidden||!space)return;
+ hush();if(globeOpen||quiet||document.hidden||!screen.hidden||!space)return;
  const a=bed=new Audio(room()?'house/dec/sounds/layers/living.mp3':'house/yard/'+period+'-air.mp3');
  a.loop=room();mix();
  a.play().catch(()=>{if(bed===a){hush();quiet=true;muteView()}})
@@ -75,7 +75,7 @@ function linkFull(doc){innerFull=doc.getElementById('full');if(innerFull)innerFu
 
 function msg(s=''){note.textContent=s;note.hidden=!s}
 function reset(){
- ++rev;onAir=false;clearTimeout(watchdog);cancelAnimationFrame(loop);
+ ++rev;globeOpen=false;onAir=false;clearTimeout(watchdog);cancelAnimationFrame(loop);
  innerFull=null;cue.pause();hush();broadcast()?.pause();volumeButton=null;film.onended=film.onerror=film.onplaying=null;
  film.pause();film.removeAttribute('src');film.load();holder.getAnimations().forEach(a=>a.cancel());
  screen.getAnimations().forEach(a=>a.cancel());holder.replaceChildren();frame=null;
@@ -157,7 +157,7 @@ function visit(next,walk=true){
    const from=cover;
    film.style.background='center / cover url('+from+')'
  }else film.style.background='none';
- const src=base+path+(room()?'?v=rr01&time=':'?v=7&time=')+mode+'&arrival='+period;
+ const src=base+path+(room()?'?v=sg1&time=':'?v=7&time=')+mode+'&arrival='+period;
  frame.src=src;holder.replaceChildren(frame);
  
  msg();muteView();exit.focus({preventScroll:true});
@@ -201,6 +201,7 @@ window.addEventListener('popstate',e=>{
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!frame?.isConnected||e.source!==frame.contentWindow)return;
  const d=e.data;
+ if(room()&&d?.kind==='snowGlobe'){globeOpen=!!d.open;if(globeOpen){cue.pause();hush()}else ambient();return}
  if(room()&&d?.kind==='roomBroadcast'&&typeof d.playing==='boolean'){onAir=d.playing;mix();return}
  if(d==='goHome'){back();return}
  if(d==='enterHouse'){goIn();return}
@@ -217,3 +218,4 @@ document.addEventListener('visibilitychange',()=>{
 reduce.addEventListener('change',()=>{if(reduce.matches&&space&&!waiting)finish()});
 window.addEventListener('pagehide',()=>{if(room())frame?.contentWindow?.postMessage('stopRoomBroadcast',location.origin);onAir=false;innerFull=null;cue.pause();hush();broadcast()?.pause();film.pause()});
 })();
+
