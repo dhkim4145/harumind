@@ -220,5 +220,43 @@ const wideScreen=matchMedia('(min-width: 600px) and (min-aspect-ratio: 7/10) and
 })();
 </script>
 <script src="/radio/studio.js?v=r02"></script>
+<style>
+#newYear27{margin:auto;padding:0;border:0;border-radius:12px;background:#fff1d8;color:#472510;width:min(94vw,520px,calc((96dvh - 48px)*2/3));max-height:96dvh}
+#newYear27 img{display:block;width:100%;height:auto}
+#newYear27 form{display:flex;justify-content:space-around;margin:0}
+#newYear27 button{font:14px sans-serif;color:inherit;min-height:48px;padding:0 8px}
+#newYear27::backdrop{background:#17132399}
+@media(prefers-reduced-motion:no-preference){
+ #newYear27[open]{animation:ny27-in .32s ease-out}
+ @keyframes ny27-in{from{opacity:0}to{opacity:1}}
+}
+</style>
+<dialog id="newYear27" aria-label="2027 새해의 첫 마음">
+<img width="1024" height="1536" alt="지난 한 해, 하루마음에 잠시 머물러 주셔서 감사합니다. 새해에는 조금 덜 서두르고, 조금 더 자주 웃고, 가끔은 아무것도 하지 않아도 괜찮은 날들이 많아지기를 바랍니다. 올해도 당신의 하루 끝에 작은 불빛 하나 켜 두겠습니다. 새해 복 많이 받으세요. 하루마음 드림">
+<form method="dialog"><button value="today">오늘 하루 보지 않기</button><button autofocus value="close">닫기</button></form>
+</dialog>
+<script>
+(()=>{
+ const card=document.getElementById('newYear27');
+ const key='harumind.newyear27';
+ const today=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+ const day=today();
+ if(day<'2026-12-31'||day>'2027-01-07'||location.hash||!card.showModal)return;
+ try{if(localStorage.getItem(key)===day||sessionStorage.getItem(key)===day)return}catch{}
+ let interacted=false;
+ document.addEventListener('pointerdown',()=>{interacted=true},{once:true});
+ document.addEventListener('keydown',()=>{interacted=true},{once:true});
+ const img=card.querySelector('img');
+ img.onload=()=>{
+   if(location.hash||document.querySelector('dialog[open]')||today()!==day||interacted)return;
+   card.showModal();
+   try{sessionStorage.setItem(key,day)}catch{}
+ };
+ card.onclose=()=>{
+   if(card.returnValue==='today')try{localStorage.setItem(key,today())}catch{}
+ };
+ img.src='/new-year-2027.webp';
+})();
+</script>
 </body></html>
 
