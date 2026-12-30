@@ -244,16 +244,15 @@ const wideScreen=matchMedia('(min-width: 600px) and (min-aspect-ratio: 7/10) and
  const isHome=()=>!location.hash||location.hash==='#home';
  const preview=new URLSearchParams(location.search).get('card')==='2027';
  if(day<'2026-12-30'||day>'2027-01-07'||!isHome()||!card.showModal)return;
- if(!preview)try{if(localStorage.getItem(key)===day||sessionStorage.getItem(key)===day)return}catch{}
+ if(!preview)try{if(localStorage.getItem(key)===day)return}catch{}
  const img=card.querySelector('img');
  img.onload=()=>{
    if(!isHome()||document.querySelector('dialog[open]')||today()!==day)return;
    card.showModal();
-   if(!preview)try{sessionStorage.setItem(key,day)}catch{}
  };
- card.onclose=()=>{
-   if(card.returnValue==='today')try{localStorage.setItem(key,today())}catch{}
- };
+ card.querySelector('form').addEventListener('submit',event=>{
+   if(event.submitter?.value==='today')try{localStorage.setItem(key,today())}catch{}
+ });
  img.fetchPriority='high';
  img.src='/new-year-2027.webp?v=20261230';
 })();
