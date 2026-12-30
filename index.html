@@ -241,7 +241,7 @@ const wideScreen=matchMedia('(min-width: 600px) and (min-aspect-ratio: 7/10) and
  const key='harumind.newyear27';
  const today=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
  const day=today();
- if(day<'2026-12-31'||day>'2027-01-07'||location.hash||!card.showModal)return;
+ if(day<'2026-12-30'||day>'2027-01-07'||location.hash||!card.showModal)return;
  try{if(localStorage.getItem(key)===day||sessionStorage.getItem(key)===day)return}catch{}
  let interacted=false;
  document.addEventListener('pointerdown',()=>{interacted=true},{once:true});
@@ -255,7 +255,7 @@ const wideScreen=matchMedia('(min-width: 600px) and (min-aspect-ratio: 7/10) and
  card.onclose=()=>{
    if(card.returnValue==='today')try{localStorage.setItem(key,today())}catch{}
  };
- img.src='/new-year-2027.webp';
+ img.src='/new-year-2027.webp?v=20261230';
 })();
 </script>
 </body></html>
